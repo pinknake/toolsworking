@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="Discover, explore and install apps on BharatVerse App Store.">
+<title>BharatVerse — App Marketplace</title>
+
+<style>
+:root {
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --surface2:#f0f2f8;
+  --text:#172033;
+  --muted:#778198;
+  --primary:#e04435;
+  --primary2:#ff735d;
+  --border:#e9ebf2;
+  --shadow:0 8px 30px rgba(30,40,70,.07);
+  --green:#159b68;
+}
+body.dark {
+  --bg:#101522;
+  --surface:#1a2232;
+  --surface2:#242e41;
+  --text:#f1f4fb;
+  --muted:#a1acc0;
+  --border:#303b50;
+  --shadow:0 8px 30px rgba(0,0,0,.2);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.25s;
+}
+button,input {font:inherit}
+button,a { -webkit-tap-highlight-color:transparent }
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
+
+.topbar {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:19px;
+  font-weight:850;
+  letter-spacing:-.6px;
+}
+.brand-logo {
+  width:42px;height:42px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ed4435,#ff9062);
+  display:grid;place-items:center;
+  color:white;font-size:23px;
+  box-shadow:0 5px 15px #e0443540;
+}
+.brand span {color:var(--primary)}
+.top-actions {display:flex;gap:10px}
+.icon-btn {
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  width:42px;height:42px;
+  border-radius:12px;
+}
+.hero {
+  margin:26px auto 0;
+  width:88%;
+  max-width:1250px;
+  min-height:270px;
+  border-radius:25px;
+  padding:45px 6%;
+  background:linear-gradient(120deg,#a92330,#e04435 55%,#ff8060);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"🇮🇳";
+  position:absolute;
+  right:8%;top:50%;
+  transform:translateY(-50%);
+  font-size:110px;
+  opacity:.18;
+}
+.hero-content {position:relative;z-index:1;max-width:600px}
+.eyebrow {
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  opacity:.85;
+}
+.hero h1 {
+  font-size:clamp(30px,5vw,49px);
+  line-height:1.12;
+  margin:13px 0;
+  letter-spacing:-1.5px;
+}
+.hero p {font-size:15px;opacity:.9;line-height:1.7}
+.hero-btn {
+  display:inline-flex;
+  margin-top:12px;
+  padding:12px 20px;
+  border-radius:12px;
+  background:white;color:#c52e35;
+  font-weight:750;
+}
+.main {
+  width:88%;
+  max-width:1250px;
+  margin:35px auto;
+}
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:18px;
+}
+.section-heading h2 {font-size:23px;margin:0;letter-spacing:-.5px}
+.section-heading p {color:var(--muted);font-size:13px;margin:5px 0}
+.count {
+  background:var(--surface2);
+  color:var(--muted);
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+.toolbar {
+  display:flex;
+  gap:12px;
+  margin-bottom:18px;
+}
+.search-wrap {
+  flex:1;
+  position:relative;
+}
+.search-wrap span {
+  position:absolute;
+  left:15px;top:50%;
+  transform:translateY(-50%);
+  font-size:17px;
+}
+.search-wrap input {
+  width:100%;
+  height:49px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:13px;
+  padding:0 15px 0 44px;
+  outline:none;
+}
+.search-wrap input:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #e0443515;
+}
+.sort-select {
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  padding:0 12px;
+  border-radius:13px;
+  outline:none;
+  max-width:150px;
+}
+.categories {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:3px 0 17px;
+  scrollbar-width:none;
+}
+.categories::-webkit-scrollbar {display:none}
+.category {
+  flex-shrink:0;
+  padding:9px 16px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--surface);
+  color:var(--muted);
+  font-size:13px;
+  font-weight:650;
+}
+.category.active {
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+  gap:18px;
+}
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:19px;
+  box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s;
+  min-width:0;
+}
+.card:hover {
+  transform:translateY(-4px);
+  border-color:#e0443560;
+}
+.card-top {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+.app-icon {
+  width:65px;height:65px;
+  border-radius:17px;
+  object-fit:cover;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.app-info {min-width:0}
+.app-info h3 {
+  font-size:16px;
+  margin:0 0 6px;
+  overflow-wrap:anywhere;
+}
+.app-category {
+  font-size:11px;
+  color:var(--primary);
+  font-weight:750;
+}
+.app-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  min-height:62px;
+  margin:17px 0 12px;
+  overflow-wrap:anywhere;
+}
+.app-meta {
+  font-size:11px;
+  color:var(--muted);
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+  overflow-wrap:anywhere;
+}
+.card-actions {
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+}
+.action {
+  border:0;
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:12px;
+  font-weight:750;
+  text-align:center;
+}
+.install {
+  flex:1;
+  background:var(--primary);
+  color:white;
+}
+.details {
+  background:var(--surface2);
+  color:var(--text);
+}
+.share {
+  width:39px;
+  background:var(--surface2);
+  color:var(--text);
+}
+.state {
+  grid-column:1/-1;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:45px 15px;
+  text-align:center;
+  color:var(--muted);
+}
+.state-icon {font-size:38px;margin-bottom:10px}
+.state h3 {color:var(--text);margin:5px}
+.state p {font-size:13px}
+.spinner {
+  width:29px;height:29px;
+  border:3px solid var(--border);
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 13px;
+}
+@keyframes spin {to{transform:rotate(360deg)}}
+.bottom-banner {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  margin-top:35px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.bottom-banner h3 {margin:0 0 6px}
+.bottom-banner p {color:var(--muted);font-size:13px;margin:0}
+.submit-link {
+  background:var(--primary);
+  color:white;
+  padding:11px 16px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:750;
+  white-space:nowrap;
+}
+footer {
+  margin-top:45px;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:27px 6%;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+footer a {color:var(--primary);font-weight:700}
+
+@media(max-width:600px) {
+  .topbar {height:62px;padding:0 5%}
+  .brand {font-size:16px}
+  .brand-logo {width:36px;height:36px}
+  .hero {
+    width:92%;min-height:245px;
+    padding:30px 23px;
+    border-radius:19px;
+  }
+  .hero:after {right:3%;font-size:70px}
+  .hero p {max-width:75%}
+  .main {width:92%;margin-top:27px}
+  .toolbar {flex-wrap:wrap}
+  .sort-select {height:45px;max-width:100%}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .card {padding:12px;border-radius:15px}
+  .app-icon {width:48px;height:48px;border-radius:13px}
+  .app-info h3 {font-size:13px}
+  .app-description {font-size:11px;min-height:74px}
+  .app-meta {font-size:10px}
+  .action {padding:9px 6px;font-size:10px}
+  .card-actions {gap:5px}
+  .share {width:32px}
+  .bottom-banner {align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">🇮🇳</div>
+    Bharat<span>Verse</span>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="shareStore" title="Share Store">↗</button>
+    <button class="icon-btn" id="themeToggle" title="Change Theme">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO BHARATVERSE</div>
+    <h1>Discover Apps.<br>Explore Possibilities.</h1>
+    <p>Your destination to discover and explore apps from the BharatVerse community.</p>
+    <a href="#explore" class="hero-btn">Explore Apps →</a>
+  </div>
+</section>
+
+<main class="main" id="explore">
+
+  <div class="section-heading">
+    <div>
+      <h2>Explore Applications</h2>
+      <p>Find something useful for your everyday life.</p>
+    </div>
+    <span class="count" id="appCount">Loading...</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span>⌕</span>
+      <input id="searchInput" type="search"
+        placeholder="Search apps, developers, categories..."
+        autocomplete="off">
+    </div>
+
+    <select class="sort-select" id="sortSelect">
+      <option value="default">Default order</option>
+      <option value="az">Name: A–Z</option>
+      <option value="za">Name: Z–A</option>
+    </select>
+  </div>
+
+  <div class="categories" id="categories">
+    <button class="category active" data-category="all">All Apps</button>
+  </div>
+
+  <div class="grid" id="appGrid">
+    <div class="state">
+      <div class="spinner"></div>
+      <h3>Loading applications</h3>
+      <p>Connecting to BharatVerse...</p>
+    </div>
+  </div>
+
+  <section class="bottom-banner">
+    <div>
+      <h3>Have an app to share?</h3>
+      <p>Submit your application to the BharatVerse marketplace.</p>
+    </div>
+    <a class="submit-link" href="submit5.html">Submit Your App →</a>
+  </section>
+
+</main>
+
+<footer>
+  <strong>BharatVerse App Store</strong><br>
+  Discover. Explore. Connect.<br>
+  <a href="submit5.html">Submit App</a> ·
+  <a href="myapp3.html">My Apps</a><br>
+  © <span id="year"></span> BharatVerse. All rights reserved.
+</footer>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+
+import { getDatabase, ref, onValue }
+  from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+// Existing Firebase project — preserved.
+const firebaseConfig = {
+  apiKey: "AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
+  authDomain: "alarm-f3202.firebaseapp.com",
+  databaseURL: "https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "alarm-f3202",
+  storageBucket: "alarm-f3202.appspot.com",
+  messagingSenderId: "968337710801",
+  appId: "1:968337710801:web:3ada61fd08ae7944952ff0"
+};
+
+const grid = document.getElementById("appGrid");
+const count = document.getElementById("appCount");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+const categories = document.getElementById("categories");
+
+let allApps = [];
+let selectedCategory = "all";
+
+// Helpers
+function safeText(value, fallback = "") {
+  return typeof value === "string" ? value : fallback;
+}
+
+function safeUrl(value) {
+  if (typeof value !== "string") return "";
+  try {
+    const url = new URL(value, location.href);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch {}
+  return "";
+}
+
+function makeElement(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+// Theme
+const savedTheme = localStorage.getItem("bv-theme");
+if (savedTheme === "dark") document.body.classList.add("dark");
+
+function updateThemeButton() {
+  document.getElementById("themeToggle").textContent =
+    document.body.classList.contains("dark") ? "☀️" : "🌙";
+}
+updateThemeButton();
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "bv-theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+  updateThemeButton();
+});
+
+// Sharing
+async function shareContent(title, url) {
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title,
+        text: "Discover this on BharatVerse App Store!",
+        url
+      });
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      alert("Link copied successfully!");
+    } else {
+      prompt("Copy this link:", url);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error("Share failed:", error);
+    }
+  }
+}
+
+document.getElementById("shareStore").addEventListener("click", () => {
+  shareContent("BharatVerse App Store", location.href);
+});
+
+// Categories
+function renderCategories() {
+  const values = new Set();
+
+  allApps.forEach(app => {
+    const category = safeText(app.category, "Other").trim();
+    if (category) values.add(category);
+  });
+
+  categories.replaceChildren();
+
+  const allButton = makeElement("button", "category active", "All Apps");
+  allButton.dataset.category = "all";
+  categories.appendChild(allButton);
+
+  [...values].sort().forEach(category => {
+    const button = makeElement("button", "category", category);
+    button.dataset.category = category;
+    categories.appendChild(button);
+  });
+
+  categories.querySelectorAll(".category").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.category;
+
+      categories.querySelectorAll(".category").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      renderApps();
+    });
+  });
+}
+
+// App card
+function createAppCard(id, app) {
+  const card = makeElement("article", "card");
+  const top = makeElement("div", "card-top");
+
+  const img = makeElement("img", "app-icon");
+  img.alt = safeText(app.appName, "Application") + " icon";
+  img.loading = "lazy";
+
+  const iconUrl = safeUrl(app.icon);
+  if (iconUrl) img.src = iconUrl;
+  img.onerror = () => {
+    img.removeAttribute("src");
+    img.alt = "📱 App icon unavailable";
+  };
+
+  const info = makeElement("div", "app-info");
+  info.appendChild(makeElement(
+    "h3", "", safeText(app.appName, "Unnamed App")
+  ));
+  info.appendChild(makeElement(
+    "div", "app-category", safeText(app.category, "Other")
+  ));
+
+  top.append(img, info);
+  card.appendChild(top);
+
+  card.appendChild(makeElement(
+    "p", "app-description",
+    safeText(app.description, "Discover this application on BharatVerse.")
+  ));
+
+  const meta = [
+    safeText(app.package, ""),
+    safeText(app.version, "")
+  ].filter(Boolean).join(" · ");
+
+  card.appendChild(makeElement(
+    "div", "app-meta", meta || "Available on BharatVerse"
+  ));
+
+  const actions = makeElement("div", "card-actions");
+
+  const apkUrl = safeUrl(app.apk);
+  const install = makeElement(
+    apkUrl ? "a" : "button",
+    "action install",
+    "↓ Install"
+  );
+
+  if (apkUrl) {
+    install.href = apkUrl;
+    install.target = "_blank";
+    install.rel = "noopener noreferrer";
+  } else {
+    install.disabled = true;
+    install.textContent = "Not available";
+  }
+
+  const details = makeElement("a", "action details", "Details");
+  details.href = "app-details.html?id=" + encodeURIComponent(id);
+  details.target = "_blank";
+  details.rel = "noopener noreferrer";
+
+  const share = makeElement("button", "action share", "↗");
+  share.title = "Share application";
+
+  share.addEventListener("click", () => {
+    const appUrl = new URL(
+      "app-details.html?id=" + encodeURIComponent(id),
+      location.href
+    ).href;
+
+    shareContent(safeText(app.appName, "BharatVerse App"), appUrl);
+  });
+
+  actions.append(install, details, share);
+  card.appendChild(actions);
+
+  return card;
+}
+
+// Search, filter and sorting
+function renderApps() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  let filtered = allApps.filter(({app}) => {
+    const name = safeText(app.appName).toLowerCase();
+    const description = safeText(app.description).toLowerCase();
+    const packageName = safeText(app.package).toLowerCase();
+    const category = safeText(app.category, "Other");
+
+    const matchesSearch =
+      name.includes(query) ||
+      description.includes(query) ||
+      packageName.includes(query) ||
+      category.toLowerCase().includes(query);
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (sortSelect.value === "az") {
+    filtered.sort((a,b) =>
+      safeText(a.app.appName).localeCompare(safeText(b.app.appName))
+    );
+  }
+
+  if (sortSelect.value === "za") {
+    filtered.sort((a,b) =>
+      safeText(b.app.appName).localeCompare(safeText(a.app.appName))
+    );
+  }
+
+  count.textContent = filtered.length + " Apps";
+
+  grid.replaceChildren();
+
+  if (!filtered.length) {
+    const empty = makeElement("div", "state");
+    empty.appendChild(makeElement("div", "state-icon", "🔍"));
+    empty.appendChild(makeElement("h3", "", "No apps found"));
+    empty.appendChild(makeElement(
+      "p", "", "Try another search or select a different category."
+    ));
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(({id, app}) => {
+    grid.appendChild(createAppCard(id, app));
+  });
+}
+
+searchInput.addEventListener("input", renderApps);
+sortSelect.addEventListener("change", renderApps);
+
+// Firebase connection and live updates
+try {
+  const firebaseApp = initializeApp(firebaseConfig);
+  const db = getDatabase(firebaseApp);
+  const approvedRef = ref(db, "approvedApps");
+
+  onValue(approvedRef, snapshot => {
+    const data = snapshot.val();
+
+    allApps = data
+      ? Object.entries(data)
+          .filter(([id, app]) =>
+            app &&
+            typeof app === "object" &&
+            typeof app.appName === "string" &&
+            app.appName.trim()
+          )
+          .map(([id, app]) => ({id, app}))
+      : [];
+
+    renderCategories();
+    renderApps();
+
+    if (!allApps.length) {
+      grid.replaceChildren();
+
+      const empty = makeElement("div", "state");
+      empty.appendChild(makeElement("div", "state-icon", "📱"));
+      empty.appendChild(makeElement("h3", "", "No approved apps yet"));
+      empty.appendChild(makeElement(
+        "p", "", "New approved applications will appear here."
+      ));
+
+      grid.appendChild(empty);
+    }
+  }, error => {
+    console.error("Firebase read error:", error);
+
+    grid.replaceChildren();
+    const state = makeElement("div", "state");
+    state.appendChild(makeElement("div", "state-icon", "⚠️"));
+    state.appendChild(makeElement("h3", "", "Unable to load applications"));
+    state.appendChild(makeElement(
+      "p", "", "Check your internet connection and Firebase database permissions."
+    ));
+
+    grid.appendChild(state);
+    count.textContent = "Unavailable";
+  });
+
+} catch (error) {
+  console.error("Firebase initialization error:", error);
+
+  grid.replaceChildren();
+  const state = makeElement("div", "state");
+  state.appendChild(makeElement("div", "state-icon", "⚠️"));
+  state.appendChild(makeElement("h3", "", "Connection error"));
+  state.appendChild(makeElement(
+    "p", "", "Firebase could not be initialized. Check your configuration."
+  ));
+  grid.appendChild(state);
+  count.textContent = "Unavailable";
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+</body>
+</html>
