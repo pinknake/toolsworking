@@ -1,163 +1,909 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Submit Your App - BharatVerse</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      padding: 30px;
-    }
-    .form-container {
-      max-width: 500px;
-      margin: auto;
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    h2 {
-      text-align: center;
-      color: #d32f2f;
-      margin-bottom: 20px;
-    }
-    label {
-      display: block;
-      margin-top: 15px;
-      font-weight: bold;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 10px;
-      margin-top: 5px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-    input[type="file"] {
-      padding: 4px;
-    }
-    button {
-      background: #007bff;
-      color: white;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 8px;
-      margin-top: 20px;
-      cursor: pointer;
-      width: 100%;
-    }
-    button:hover {
-      background: #0056b3;
-    }
-    .note {
-      font-size: 13px;
-      color: #555;
-      margin-top: 10px;
-    }
-    .preview {
-      display: block;
-      margin-top: 10px;
-      max-width: 100px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="Submit your application to BharatVerse App Store.">
+<title>Submit Your App — BharatVerse</title>
+
+<style>
+:root {
+  --bg:#f5f6fb;
+  --card:#fff;
+  --text:#182237;
+  --muted:#788399;
+  --border:#e6e9f0;
+  --primary:#df4035;
+  --primary2:#ff8060;
+  --soft:#fff0ed;
+  --green:#159b68;
+  --shadow:0 15px 45px rgba(30,40,70,.08);
+}
+body.dark {
+  --bg:#101522;
+  --card:#1b2434;
+  --text:#f3f5fa;
+  --muted:#a2aec1;
+  --border:#303c50;
+  --soft:#382827;
+  --shadow:0 15px 45px rgba(0,0,0,.2);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;
+  transition:.25s;
+}
+button,input,textarea,select {font:inherit}
+button,a { -webkit-tap-highlight-color:transparent }
+a {color:inherit;text-decoration:none}
+
+.nav {
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+}
+.brand {
+  display:flex;align-items:center;gap:10px;
+  font-weight:850;font-size:19px;
+}
+.logo {
+  height:40px;width:40px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#e04435,#ff8560);
+  color:white;font-size:21px;
+}
+.brand span {color:var(--primary)}
+.nav-right {display:flex;gap:10px;align-items:center}
+.nav-btn {
+  padding:10px 14px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  font-size:12px;font-weight:700;
+  cursor:pointer;
+}
+.hero {
+  width:90%;max-width:1050px;
+  margin:28px auto 0;
+  padding:30px 35px;
+  border-radius:21px;
+  color:white;
+  background:linear-gradient(120deg,#a92330,#e04435,#ff8060);
+  position:relative;overflow:hidden;
+}
+.hero:after {
+  content:"📲";
+  position:absolute;
+  right:8%;top:50%;
+  transform:translateY(-50%);
+  font-size:85px;opacity:.2;
+}
+.hero h1 {
+  font-size:clamp(27px,4vw,39px);
+  margin:0 0 9px;
+  position:relative;z-index:1;
+}
+.hero p {
+  font-size:13px;opacity:.9;
+  margin:0;line-height:1.7;
+  position:relative;z-index:1;
+}
+.wrapper {
+  width:90%;max-width:1050px;
+  margin:25px auto 50px;
+  display:grid;
+  grid-template-columns:1fr 310px;
+  gap:22px;
+  align-items:start;
+}
+.form-card,.side-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+.form-title {
+  margin:0 0 7px;font-size:21px;
+}
+.sub {
+  margin:0 0 24px;
+  font-size:13px;color:var(--muted);
+  line-height:1.6;
+}
+.section-title {
+  font-size:13px;font-weight:800;
+  margin:25px 0 15px;
+  display:flex;align-items:center;gap:9px;
+}
+.section-title:first-of-type {margin-top:0}
+.section-number {
+  width:25px;height:25px;
+  border-radius:8px;
+  display:grid;place-items:center;
+  color:var(--primary);background:var(--soft);
+  font-size:12px;
+}
+.field {margin-bottom:16px}
+label {
+  display:block;
+  font-size:12px;
+  font-weight:750;
+  margin-bottom:7px;
+}
+.required {color:var(--primary)}
+input,textarea,select {
+  width:100%;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 13px;
+  outline:none;
+  font-size:13px;
+  transition:.2s;
+}
+input:focus,textarea:focus,select:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #df403515;
+}
+textarea {resize:vertical;min-height:105px}
+.hint {
+  font-size:11px;color:var(--muted);
+  margin-top:6px;line-height:1.5;
+}
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+.upload-box {
+  position:relative;
+  background:var(--bg);
+  border:1.5px dashed var(--border);
+  border-radius:13px;
+  padding:17px;
+  text-align:center;
+  transition:.2s;
+}
+.upload-box:focus-within {
+  border-color:var(--primary);
+}
+.upload-box input {
+  padding:8px;
+  font-size:11px;
+  background:transparent;
+  border:0;
+}
+.upload-icon {font-size:27px;margin-bottom:7px}
+.upload-box strong {font-size:12px}
+.upload-box p {
+  color:var(--muted);font-size:11px;
+  margin:5px 0;
+}
+.preview-wrap {
+  display:none;
+  margin:12px auto 0;
+  width:75px;height:75px;
+}
+.preview-wrap img {
+  width:100%;height:100%;
+  object-fit:cover;border-radius:17px;
+  border:1px solid var(--border);
+}
+.file-name {
+  display:block;
+  color:var(--green);
+  font-size:11px;
+  margin-top:7px;
+  overflow-wrap:anywhere;
+}
+.check-row {
+  display:flex;gap:9px;
+  align-items:flex-start;
+  font-size:11px;color:var(--muted);
+  line-height:1.6;margin-top:18px;
+}
+.check-row input {
+  width:16px;height:16px;
+  margin-top:1px;flex-shrink:0;
+  accent-color:var(--primary);
+}
+.submit-btn {
+  width:100%;
+  margin-top:22px;
+  border:0;border-radius:12px;
+  background:linear-gradient(120deg,#d93235,#f16b4f);
+  color:white;
+  font-weight:800;font-size:14px;
+  padding:15px;
+  cursor:pointer;
+  box-shadow:0 7px 18px #df403530;
+}
+.submit-btn:disabled {opacity:.6;cursor:not-allowed}
+.progress-area {
+  display:none;
+  margin-top:15px;
+}
+.progress-track {
+  height:8px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill {
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#e04435,#ff8860);
+  transition:width .2s;
+}
+.progress-label {
+  display:flex;justify-content:space-between;
+  color:var(--muted);font-size:11px;
+  margin-bottom:7px;
+}
+.message {
+  display:none;
+  padding:13px;
+  border-radius:10px;
+  margin-top:14px;
+  font-size:12px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.message.success {
+  display:block;background:#e7f7ef;color:#137b50;
+}
+.message.error {
+  display:block;background:#fff0ed;color:#bc3830;
+}
+.side-card {margin-bottom:15px}
+.side-card h3 {font-size:15px;margin:0 0 17px}
+.step {
+  display:flex;gap:11px;
+  margin:14px 0;
+}
+.step-icon {
+  width:34px;height:34px;
+  flex-shrink:0;
+  border-radius:10px;
+  background:var(--soft);
+  display:grid;place-items:center;
+}
+.step strong {font-size:12px}
+.step p {
+  font-size:11px;color:var(--muted);
+  line-height:1.5;margin:4px 0 0;
+}
+.notice {
+  background:var(--soft);
+  padding:13px;border-radius:11px;
+  color:var(--muted);
+  font-size:11px;line-height:1.6;
+}
+footer {
+  background:var(--card);
+  border-top:1px solid var(--border);
+  padding:23px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;line-height:2;
+}
+footer a {color:var(--primary);font-weight:700}
+
+@media(max-width:760px) {
+  .wrapper {grid-template-columns:1fr}
+  .hero,.wrapper {width:92%}
+  .hero {padding:27px 21px}
+  .hero:after {right:3%;font-size:60px}
+  .form-card {padding:19px}
+  .nav {padding:0 4%;height:62px}
+  .brand {font-size:16px}
+  .logo {width:35px;height:35px}
+}
+@media(max-width:420px) {
+  .two-col {grid-template-columns:1fr}
+  .hero:after {opacity:.1}
+}
+</style>
 </head>
+
 <body>
-  <div class="form-container">
-    <h2>📲 Submit Your App</h2>
-    <form id="uploadForm">
-      <label for="appName">App Name *</label>
-      <input type="text" id="appName" required />
 
-      <label for="appIcon">App Icon (PNG/JPG) *</label>
-      <input type="file" id="appIcon" accept="image/*" required />
-      <img id="iconPreview" class="preview" />
+<header class="nav">
+  <a href="index.html" class="brand">
+    <div class="logo">🇮🇳</div>
+    Bharat<span>Verse</span>
+  </a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-btn">← Store</a>
+    <button class="nav-btn" id="themeBtn">🌙</button>
+  </div>
+</header>
 
-      <label for="apkFile">APK File *</label>
-      <input type="file" id="apkFile" accept=".apk" required />
+<section class="hero">
+  <h1>Publish Your App on BharatVerse</h1>
+  <p>Showcase your creation. Reach more people. Grow your app community.</p>
+</section>
 
-      <label for="packageName">Package Name (Optional)</label>
-      <input type="text" id="packageName" placeholder="com.example.app" />
+<main class="wrapper">
 
-      <label for="email">Email or Phone *</label>
-      <input type="text" id="email" required />
+<section class="form-card">
+  <h2 class="form-title">📲 Submit Your Application</h2>
+  <p class="sub">
+    Complete the details below. Your application will be reviewed
+    before appearing in the BharatVerse marketplace.
+  </p>
 
-      <label for="description">App Description</label>
-      <textarea id="description" rows="3" placeholder="Brief description of your app..."></textarea>
+  <form id="uploadForm">
 
-      <p class="note">* Your app will be reviewed. Approved apps will be listed in the App Store.</p>
-      <button type="submit">📤 Submit for Review</button>
-    </form>
+    <div class="section-title">
+      <span class="section-number">01</span>
+      Application Information
+    </div>
+
+    <div class="field">
+      <label for="appName">App Name <span class="required">*</span></label>
+      <input id="appName" type="text" maxlength="60"
+        placeholder="Enter your application name" required>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label for="category">Category <span class="required">*</span></label>
+        <select id="category" required>
+          <option value="">Select category</option>
+          <option>Business</option>
+          <option>Education</option>
+          <option>Entertainment</option>
+          <option>Music & Audio</option>
+          <option>Games</option>
+          <option>Productivity</option>
+          <option>Social</option>
+          <option>Tools</option>
+          <option>Finance</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="version">App Version</label>
+        <input id="version" type="text"
+          placeholder="e.g. 1.0.0" maxlength="20">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="packageName">Package Name</label>
+      <input id="packageName" type="text"
+        placeholder="com.example.myapp" maxlength="200">
+      <div class="hint">Android package identifier, if available.</div>
+    </div>
+
+    <div class="field">
+      <label for="description">App Description <span class="required">*</span></label>
+      <textarea id="description" maxlength="1500"
+        placeholder="Explain what your app does and its main features..."
+        required></textarea>
+      <div class="hint" id="descriptionCount">0 / 1500 characters</div>
+    </div>
+
+    <div class="section-title">
+      <span class="section-number">02</span>
+      Application Files
+    </div>
+
+    <div class="field">
+      <label>Application Icon <span class="required">*</span></label>
+      <div class="upload-box">
+        <div class="upload-icon">🖼️</div>
+        <strong>Select your app icon</strong>
+        <p>PNG, JPG or WebP · Maximum 2 MB</p>
+        <input id="appIcon" type="file"
+          accept="image/png,image/jpeg,image/webp" required>
+        <div class="preview-wrap" id="previewWrap">
+          <img id="iconPreview" alt="App icon preview">
+        </div>
+        <span class="file-name" id="iconName"></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>APK File <span class="required">*</span></label>
+      <div class="upload-box">
+        <div class="upload-icon">📦</div>
+        <strong>Select your Android APK</strong>
+        <p>APK format · Maximum 100 MB</p>
+        <input id="apkFile" type="file"
+          accept=".apk,application/vnd.android.package-archive" required>
+        <span class="file-name" id="apkName"></span>
+      </div>
+      <div class="hint">
+        Select the actual APK file. It will be uploaded to Firebase Storage.
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span class="section-number">03</span>
+      Developer Information
+    </div>
+
+    <div class="field">
+      <label for="developer">Developer / Publisher Name</label>
+      <input id="developer" type="text"
+        placeholder="Your name or studio name" maxlength="80">
+    </div>
+
+    <div class="field">
+      <label for="email">Contact Email <span class="required">*</span></label>
+      <input id="email" type="email"
+        placeholder="developer@example.com" maxlength="150" required>
+    </div>
+
+    <div class="field">
+      <label for="website">Website / Play Store Link</label>
+      <input id="website" type="url"
+        placeholder="https://example.com">
+    </div>
+
+    <label class="check-row">
+      <input id="agreement" type="checkbox" required>
+      <span>
+        I confirm that I own this application or have permission
+        to submit it, and the information provided is accurate.
+      </span>
+    </label>
+
+    <button type="submit" class="submit-btn" id="submitBtn">
+      📤 Submit Application for Review
+    </button>
+
+    <div class="progress-area" id="progressArea">
+      <div class="progress-label">
+        <span id="progressText">Preparing upload...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+  </form>
+</section>
+
+<aside>
+  <div class="side-card">
+    <h3>How it works</h3>
+
+    <div class="step">
+      <div class="step-icon">📝</div>
+      <div>
+        <strong>1. Fill Details</strong>
+        <p>Enter your app and developer information.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon">📦</div>
+      <div>
+        <strong>2. Upload Files</strong>
+        <p>Upload the app icon and actual APK.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon">🔍</div>
+      <div>
+        <strong>3. Review Process</strong>
+        <p>Your submission remains pending until an administrator reviews it.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon">🚀</div>
+      <div>
+        <strong>4. Get Published</strong>
+        <p>Approved applications can appear in the marketplace.</p>
+      </div>
+    </div>
   </div>
 
-  <!-- Firebase + Submit Script -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+  <div class="side-card">
+    <h3>📌 Important Information</h3>
+    <div class="notice">
+      • Only submit apps you own or have permission to publish.<br><br>
+      • Upload genuine APK files.<br><br>
+      • Submission does not guarantee approval.<br><br>
+      • Your contact information is submitted for review.
+    </div>
+  </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
-      authDomain: "alarm-f3202.firebaseapp.com",
-      databaseURL: "https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "alarm-f3202",
-      storageBucket: "alarm-f3202.appspot.com",
-      messagingSenderId: "968337710801",
-      appId: "1:968337710801:web:3ada61fd08ae7944952ff0"
+  <div class="side-card">
+    <h3>Need help?</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7">
+      Check your submission details and files before sending.
+      Contact the BharatVerse administrator if you experience upload issues.
+    </p>
+  </div>
+</aside>
+
+</main>
+
+<footer>
+  <strong>BharatVerse App Store</strong><br>
+  Discover. Explore. Connect.<br>
+  <a href="index.html">Explore Apps</a> ·
+  <a href="myapp3.html">My Apps</a><br>
+  © <span id="year"></span> BharatVerse. All rights reserved.
+</footer>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+
+import {
+  getDatabase, ref, push, set
+} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+import {
+  getStorage, ref as storageRef,
+  uploadBytesResumable, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-storage.js";
+
+// Existing Firebase configuration preserved.
+const firebaseConfig = {
+  apiKey: "AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
+  authDomain: "alarm-f3202.firebaseapp.com",
+  databaseURL: "https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "alarm-f3202",
+  storageBucket: "alarm-f3202.appspot.com",
+  messagingSenderId: "968337710801",
+  appId: "1:968337710801:web:3ada61fd08ae7944952ff0"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getDatabase(firebaseApp);
+const storage = getStorage(firebaseApp);
+
+const $ = id => document.getElementById(id);
+
+const form = $("uploadForm");
+const submitBtn = $("submitBtn");
+const message = $("message");
+
+const MAX_ICON = 2 * 1024 * 1024;
+const MAX_APK = 100 * 1024 * 1024;
+
+let iconPreviewUrl = null;
+
+function showMessage(type, text) {
+  message.className = "message " + type;
+  message.textContent = text;
+}
+
+function clearMessage() {
+  message.className = "message";
+  message.textContent = "";
+}
+
+function setProgress(percent, text) {
+  $("progressArea").style.display = "block";
+  $("progressFill").style.width = percent + "%";
+  $("progressPercent").textContent = Math.round(percent) + "%";
+  $("progressText").textContent = text;
+}
+
+function validateHttpUrl(value) {
+  if (!value) return "";
+  const url = new URL(value);
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    throw new Error("Please enter a valid website URL.");
+  }
+  return url.href;
+}
+
+function cleanFileName(name) {
+  return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 100);
+}
+
+function uploadFile(path, file, contentType, progressCallback) {
+  return new Promise((resolve, reject) => {
+    const fileRef = storageRef(storage, path);
+
+    const task = uploadBytesResumable(fileRef, file, {
+      contentType,
+      cacheControl: "public,max-age=3600"
+    });
+
+    task.on("state_changed",
+      snapshot => {
+        const percent =
+          snapshot.bytesTransferred / snapshot.totalBytes * 100;
+        progressCallback(percent);
+      },
+      error => reject(error),
+      async () => {
+        try {
+          const url = await getDownloadURL(task.snapshot.ref);
+          resolve(url);
+        } catch (error) {
+          reject(error);
+        }
+      }
+    );
+  });
+}
+
+// Theme
+if (localStorage.getItem("bv-theme") === "dark") {
+  document.body.classList.add("dark");
+}
+
+function updateTheme() {
+  $("themeBtn").textContent =
+    document.body.classList.contains("dark") ? "☀️" : "🌙";
+}
+updateTheme();
+
+$("themeBtn").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "bv-theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+  updateTheme();
+});
+
+// Description counter
+$("description").addEventListener("input", () => {
+  $("descriptionCount").textContent =
+    $("description").value.length + " / 1500 characters";
+});
+
+// Icon preview
+$("appIcon").addEventListener("change", event => {
+  clearMessage();
+
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const allowed = ["image/png", "image/jpeg", "image/webp"];
+
+  if (!allowed.includes(file.type)) {
+    event.target.value = "";
+    showMessage("error", "Please select a PNG, JPG or WebP image.");
+    return;
+  }
+
+  if (file.size > MAX_ICON) {
+    event.target.value = "";
+    showMessage("error", "Icon must be smaller than 2 MB.");
+    return;
+  }
+
+  if (iconPreviewUrl) URL.revokeObjectURL(iconPreviewUrl);
+
+  iconPreviewUrl = URL.createObjectURL(file);
+  $("iconPreview").src = iconPreviewUrl;
+  $("previewWrap").style.display = "block";
+  $("iconName").textContent = file.name;
+});
+
+// APK selection
+$("apkFile").addEventListener("change", event => {
+  clearMessage();
+
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.name.toLowerCase().endsWith(".apk")) {
+    event.target.value = "";
+    showMessage("error", "Please select a valid .apk file.");
+    return;
+  }
+
+  if (file.size === 0 || file.size > MAX_APK) {
+    event.target.value = "";
+    showMessage("error", "APK must be between 1 byte and 100 MB.");
+    return;
+  }
+
+  $("apkName").textContent =
+    file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+});
+
+// Package name validation
+function validatePackage(value) {
+  if (!value) return;
+
+  const pattern =
+    /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/;
+
+  if (!pattern.test(value)) {
+    throw new Error(
+      "Please enter a valid Android package name, e.g. com.example.app."
+    );
+  }
+}
+
+// Submit
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage();
+
+  if (submitBtn.disabled) return;
+
+  const appName = $("appName").value.trim();
+  const category = $("category").value;
+  const version = $("version").value.trim();
+  const packageName = $("packageName").value.trim();
+  const description = $("description").value.trim();
+  const developer = $("developer").value.trim();
+  const email = $("email").value.trim();
+  const websiteInput = $("website").value.trim();
+
+  const iconFile = $("appIcon").files[0];
+  const apkFile = $("apkFile").files[0];
+
+  try {
+    if (!appName || !category || !description || !email ||
+        !iconFile || !apkFile || !$("agreement").checked) {
+      throw new Error("Please complete all required fields.");
+    }
+
+    if (appName.length < 2 || description.length < 10) {
+      throw new Error("Please enter a valid app name and description.");
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new Error("Please enter a valid contact email.");
+    }
+
+    validatePackage(packageName);
+
+    const website = validateHttpUrl(websiteInput);
+
+    if (!iconFile.type.startsWith("image/") ||
+        iconFile.size > MAX_ICON) {
+      throw new Error("Please select a valid icon smaller than 2 MB.");
+    }
+
+    if (!apkFile.name.toLowerCase().endsWith(".apk") ||
+        apkFile.size === 0 || apkFile.size > MAX_APK) {
+      throw new Error("Please select a valid APK smaller than 100 MB.");
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Uploading application...";
+
+    setProgress(0, "Preparing submission...");
+
+    // Create a pending database record first.
+    const newAppRef = push(ref(db, "apps"));
+
+    const submissionId = newAppRef.key;
+
+    const safeId = submissionId.replace(/[^a-zA-Z0-9_-]/g, "");
+
+    // Upload both real files to Firebase Storage.
+    const iconPath =
+      "appSubmissions/" + safeId + "/icon_" +
+      cleanFileName(iconFile.name);
+
+    const apkPath =
+      "appSubmissions/" + safeId + "/app_" +
+      cleanFileName(apkFile.name);
+
+    setProgress(2, "Uploading application icon...");
+
+    const iconUrl = await uploadFile(
+      iconPath,
+      iconFile,
+      iconFile.type,
+      percent => setProgress(
+        percent * 0.15,
+        "Uploading app icon..."
+      )
+    );
+
+    setProgress(15, "Uploading APK...");
+
+    const apkUrl = await uploadFile(
+      apkPath,
+      apkFile,
+      "application/vnd.android.package-archive",
+      percent => setProgress(
+        15 + percent * 0.80,
+        "Uploading APK..."
+      )
+    );
+
+    setProgress(97, "Saving submission details...");
+
+    // Save record only after both uploads finish.
+    const submission = {
+      appName,
+      package: packageName,
+      category,
+      version,
+      developer,
+      email,
+      website,
+      description,
+      icon: iconUrl,
+      apk: apkUrl,
+      iconPath,
+      apkPath,
+      date: new Date().toISOString(),
+      status: "Pending",
+      reason: ""
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
+    await set(newAppRef, submission);
 
-    // Preview icon
-    document.getElementById("appIcon").addEventListener("change", function () {
-      const file = this.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = e => document.getElementById("iconPreview").src = e.target.result;
-        reader.readAsDataURL(file);
-      }
-    });
+    setProgress(100, "Submission completed!");
 
-    // Submit
-    document.getElementById("uploadForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
+    showMessage(
+      "success",
+      "✓ Your application has been submitted successfully! " +
+      "Submission ID: " + submissionId +
+      ". Your app is now waiting for administrator review."
+    );
 
-      const appName = document.getElementById('appName').value.trim();
-      const packageName = document.getElementById('packageName').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const description = document.getElementById('description').value.trim();
-      const iconFile = document.getElementById('appIcon').files[0];
-      const apkFile = document.getElementById('apkFile').files[0];
+    form.reset();
 
-      if (!appName || !email || !iconFile || !apkFile) {
-        alert("⚠️ Please fill all required fields and upload files.");
-        return;
-      }
+    $("previewWrap").style.display = "none";
+    $("iconName").textContent = "";
+    $("apkName").textContent = "";
+    $("descriptionCount").textContent = "0 / 1500 characters";
 
-      // Convert icon to Base64
-      const reader = new FileReader();
-      reader.onload = async function (e) {
-        const iconBase64 = e.target.result;
+    if (iconPreviewUrl) {
+      URL.revokeObjectURL(iconPreviewUrl);
+      iconPreviewUrl = null;
+    }
 
-        const newAppRef = push(ref(db, "apps"));
-        await set(newAppRef, {
-          appName,
-          package: packageName,
-          email,
-          description,
-          apk: apkFile.name,     // NOTE: Just file name for now; in real world, you'd upload this to Firebase Storage
-          icon: iconBase64,
-          date: new Date().toLocaleString(),
-          status: "Pending",
-          reason: ""
-        });
+    $("iconPreview").removeAttribute("src");
 
-        alert("✅ Your app was submitted successfully!");
-        document.getElementById("uploadForm").reset();
-        document.getElementById("iconPreview").src = "";
-      };
-      reader.readAsDataURL(iconFile);
-    });
-  </script>
+  } catch (error) {
+    console.error("Submission error:", error);
+
+    let errorText = error.message || "Something went wrong.";
+
+    if (error.code === "storage/unauthorized" ||
+        error.code === "database/permission-denied") {
+      errorText =
+        "Firebase permission denied. Please check Storage and Database security rules.";
+    } else if (error.code === "storage/quota-exceeded") {
+      errorText = "Firebase Storage quota exceeded.";
+    } else if (error.code === "storage/canceled") {
+      errorText = "Upload was canceled.";
+    } else if (error.code === "storage/bucket-not-found") {
+      errorText =
+        "Firebase Storage bucket not found. Check the bucket configuration and enable Storage.";
+    } else if (error.code === "storage/unknown") {
+      errorText =
+        "Storage upload failed. Check your connection and Firebase Storage configuration.";
+    }
+
+    showMessage("error", "⚠ " + errorText);
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "📤 Submit Application for Review";
+  }
+});
+
+$("year").textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
