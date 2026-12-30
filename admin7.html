@@ -2,639 +2,212 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827">
+<meta name="description" content="BharatVerse administrator dashboard">
 <title>BharatVerse Admin Dashboard</title>
-
 <style>
-:root{
-  --bg:#f4f6fb;
-  --surface:#fff;
-  --text:#172033;
-  --muted:#687386;
-  --border:#e6eaf1;
-  --primary:#e53935;
-  --green:#159b62;
-  --red:#dc3545;
-  --shadow:0 12px 35px rgba(25,35,55,.07);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-.hidden{display:none!important}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.login-wrap{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:20px;
-}
-.login-card{
-  width:100%;
-  max-width:410px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:30px;
-  box-shadow:var(--shadow);
-}
-.logo{
-  width:55px;height:55px;
-  display:grid;place-items:center;
-  border-radius:17px;
-  background:#fff0ef;
-  color:var(--primary);
-  font-size:27px;
-  margin-bottom:18px;
-}
-h1,h2,h3,p{margin-top:0}
-.login-card h2{margin-bottom:8px}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-input,select{
-  width:100%;
-  padding:13px 14px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:var(--surface);
-  color:var(--text);
-  outline:none;
-}
-input:focus,select:focus{border-color:var(--primary)}
-.login-card input{margin:18px 0 12px}
-.primary-btn{
-  background:var(--primary);
-  color:#fff;
-  border:0;
-  border-radius:11px;
-  padding:12px 17px;
-  font-weight:700;
-}
-.login-card .primary-btn{width:100%}
-.topbar{
-  background:#111827;
-  color:#fff;
-  padding:18px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-.brand{font-size:19px;font-weight:800}
-.brand span{color:#ff7773}
-.logout{
-  background:#273449;
-  color:#fff;
-  border:1px solid #39465a;
-  padding:9px 14px;
-  border-radius:9px;
-}
-.container{max-width:1450px;margin:auto;padding:28px 5%}
-.heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-}
-.heading h1{font-size:26px;margin-bottom:5px}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-  margin-bottom:22px;
-}
-.stat{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:18px;
-  box-shadow:var(--shadow);
-}
-.stat-label{font-size:13px;color:var(--muted)}
-.stat-number{font-size:27px;font-weight:800;margin-top:8px}
-.filters{
-  display:flex;
-  gap:12px;
-  margin-bottom:18px;
-  flex-wrap:wrap;
-}
-.filters input{flex:1;min-width:180px}
-.filters select{width:auto;min-width:155px}
-.table-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:1050px}
-th,td{
-  text-align:left;
-  padding:14px 12px;
-  border-bottom:1px solid var(--border);
-  font-size:13px;
-  vertical-align:middle;
-}
-th{
-  color:var(--muted);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  background:#fafbfe;
-}
-.app-icon{
-  width:45px;height:45px;
-  border-radius:12px;
-  object-fit:cover;
-  background:#eef1f6;
-}
-.app-name{font-weight:750;font-size:14px}
-.small{font-size:12px;color:var(--muted);margin-top:5px}
-.status{
-  display:inline-block;
-  border-radius:20px;
-  padding:5px 9px;
-  font-size:11px;
-  font-weight:750;
-}
-.pending{background:#fff3d9;color:#946000}
-.approved{background:#e2f7ed;color:#08784a}
-.rejected{background:#ffeaec;color:#bd2636}
-.actions{display:flex;gap:6px;flex-wrap:wrap;min-width:180px}
-.action{
-  border:0;border-radius:8px;
-  padding:8px 10px;
-  font-size:11px;font-weight:700;
-}
-.approve{background:#e2f7ed;color:#08784a}
-.reject{background:#ffeaec;color:#bd2636}
-.delete{background:#edf0f5;color:#526071}
-.view{background:#e9efff;color:#3155aa}
-.empty{
-  text-align:center;
-  padding:40px 15px;
-  color:var(--muted);
-}
-.message{
-  margin-top:12px;
-  font-size:13px;
-  color:var(--red);
-  min-height:18px;
-}
-#toast{
-  position:fixed;
-  bottom:22px;left:50%;
-  transform:translateX(-50%);
-  background:#172033;color:#fff;
-  padding:12px 18px;
-  border-radius:10px;
-  box-shadow:var(--shadow);
-  z-index:10;
-  display:none;
-  max-width:90%;
-  font-size:13px;
-}
-@media(max-width:750px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .container{padding:22px 4%}
-  .heading h1{font-size:22px}
-}
-@media(max-width:380px){
-  .stats{grid-template-columns:1fr 1fr;gap:8px}
-  .stat{padding:13px}
-  .stat-number{font-size:23px}
-}
+:root{--bg:#f4f6fb;--surface:#fff;--text:#172033;--muted:#687386;--border:#e6eaf1;--primary:#e53935;--green:#159b62;--red:#dc3545;--shadow:0 12px 35px rgba(25,35,55,.07)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.hidden{display:none!important}button,input,select{font:inherit}button{cursor:pointer}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{width:100%;max-width:410px;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.logo{width:55px;height:55px;display:grid;place-items:center;border-radius:17px;background:#fff0ef;color:var(--primary);font-size:27px;margin-bottom:18px}
+h1,h2,h3,p{margin-top:0}.login-card h2{margin-bottom:8px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--primary)}.login-card input{margin:18px 0 12px}
+.primary-btn{background:var(--primary);color:#fff;border:0;border-radius:11px;padding:12px 17px;font-weight:700}.login-card .primary-btn{width:100%}
+.topbar{background:#111827;color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:19px;font-weight:800}.brand span{color:#ff7773}.logout{background:#273449;color:#fff;border:1px solid #39465a;padding:9px 14px;border-radius:9px}
+.container{max-width:1450px;margin:auto;padding:28px 5%}.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.heading h1{font-size:26px;margin-bottom:5px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.stat-label{font-size:13px;color:var(--muted)}.stat-number{font-size:27px;font-weight:800;margin-top:8px}
+.filters{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}.filters input{flex:1;min-width:180px}.filters select{width:auto;min-width:155px}
+.table-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:1100px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#fafbfe}
+.app-icon{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#eef1f6;display:block}
+.app-name{font-weight:750;font-size:14px;margin-top:7px}.small{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:750}
+.pending{background:#fff3d9;color:#946000}.approved{background:#e2f7ed;color:#08784a}.rejected{background:#ffeaec;color:#bd2636}
+.actions{display:flex;gap:6px;flex-wrap:wrap;min-width:180px}.action{border:0;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700}
+.approve{background:#e2f7ed;color:#08784a}.reject{background:#ffeaec;color:#bd2636}.delete{background:#edf0f5;color:#526071}.view{background:#e9efff;color:#3155aa}
+.empty{text-align:center;padding:40px 15px;color:var(--muted)}.message{margin-top:12px;font-size:13px;color:var(--red);min-height:18px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);z-index:10;display:none;max-width:90%;font-size:13px}
+.link{color:#3155aa;font-weight:700;text-decoration:none}.link:hover{text-decoration:underline}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.container{padding:22px 4%}.heading h1{font-size:22px}}
+@media(max-width:380px){.stats{gap:8px}.stat{padding:13px}.stat-number{font-size:23px}}
 </style>
 </head>
-
 <body>
-
 <section id="loginScreen" class="login-wrap">
-  <div class="login-card">
-    <div class="logo">🛡️</div>
-    <h2>Admin Login</h2>
-    <p class="muted">Sign in to manage BharatVerse app submissions.</p>
-    <form id="loginForm">
-      <input id="adminPass" type="password"
-        placeholder="Enter admin access code"
-        autocomplete="current-password" required>
-      <button class="primary-btn" type="submit">Unlock Dashboard →</button>
-      <div class="message" id="loginMessage"></div>
-    </form>
-    <p class="muted" style="margin:18px 0 0">
-      Note: This browser-side login is only a basic screen lock, not secure admin authentication.
-    </p>
-  </div>
+ <div class="login-card">
+  <div class="logo">🛡️</div><h2>Admin Login</h2>
+  <p class="muted">Sign in to manage BharatVerse app submissions.</p>
+  <form id="loginForm">
+   <input id="adminPass" type="password" placeholder="Enter admin access code" autocomplete="current-password" required>
+   <button class="primary-btn" type="submit">Unlock Dashboard →</button><div class="message" id="loginMessage"></div>
+  </form>
+  <p class="muted" style="margin:18px 0 0">This is only a browser-side screen lock. It is not secure authentication. Protect database writes with Firebase Authentication and Realtime Database Rules.</p>
+ </div>
 </section>
-
 <div id="dashboard" class="hidden">
-  <header class="topbar">
-    <div class="brand">🇮🇳 Bharat<span>Verse</span> Admin</div>
-    <button class="logout" id="logoutBtn">Logout</button>
-  </header>
-
-  <main class="container">
-    <div class="heading">
-      <div>
-        <h1>Dashboard Overview</h1>
-        <p class="muted">Manage submitted apps and marketplace publishing.</p>
-      </div>
-      <button class="primary-btn" id="refreshBtn">↻ Refresh</button>
-    </div>
-
-    <section class="stats">
-      <div class="stat">
-        <div class="stat-label">Total Submissions</div>
-        <div class="stat-number" id="totalCount">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Pending Review</div>
-        <div class="stat-number" id="pendingCount">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Approved</div>
-        <div class="stat-number" id="approvedCount">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Rejected</div>
-        <div class="stat-number" id="rejectedCount">0</div>
-      </div>
-    </section>
-
-    <div class="filters">
-      <input id="searchInput" type="search"
-        placeholder="Search app name, package or developer...">
-      <select id="statusFilter">
-        <option value="all">All submissions</option>
-        <option value="Pending">Pending</option>
-        <option value="Approved">Approved</option>
-        <option value="Rejected">Rejected</option>
-      </select>
-    </div>
-
-    <section class="table-card">
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>App</th>
-              <th>Package / Version</th>
-              <th>Developer</th>
-              <th>Contact</th>
-              <th>Description</th>
-              <th>APK</th>
-              <th>Status</th>
-              <th>Reason</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="submissionList">
-            <tr><td colspan="9" class="empty">Loading submissions...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <p class="muted" style="margin-top:14px">
-      Approved apps are published to the marketplace through the approvedApps database.
-    </p>
-  </main>
+ <header class="topbar"><div class="brand">🇮🇳 Bharat<span>Verse</span> Admin</div><button class="logout" id="logoutBtn">Logout</button></header>
+ <main class="container">
+  <div class="heading"><div><h1>Dashboard Overview</h1><p class="muted">Manage submissions and published marketplace apps.</p></div><button class="primary-btn" id="refreshBtn">↻ Refresh</button></div>
+  <section class="stats">
+   <div class="stat"><div class="stat-label">All Records</div><div class="stat-number" id="totalCount">0</div></div>
+   <div class="stat"><div class="stat-label">Pending Review</div><div class="stat-number" id="pendingCount">0</div></div>
+   <div class="stat"><div class="stat-label">Approved / Published</div><div class="stat-number" id="approvedCount">0</div></div>
+   <div class="stat"><div class="stat-label">Rejected</div><div class="stat-number" id="rejectedCount">0</div></div>
+  </section>
+  <div class="filters">
+   <input id="searchInput" type="search" placeholder="Search app name, package or developer...">
+   <select id="statusFilter"><option value="all">All submissions</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select>
+  </div>
+  <section class="table-card"><div class="table-scroll"><table>
+   <thead><tr><th>App</th><th>Package / Version</th><th>Developer</th><th>Contact</th><th>Description</th><th>APK</th><th>Status</th><th>Reason</th><th>Actions</th></tr></thead>
+   <tbody id="submissionList"><tr><td colspan="9" class="empty">Loading submissions...</td></tr></tbody>
+  </table></div></section>
+  <p class="muted" style="margin-top:14px">Published apps are stored under <b>approvedApps</b>. Pending/rejected submissions are stored under <b>apps</b>.</p>
+ </main>
 </div>
-
 <div id="toast"></div>
-
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-import {
-  getDatabase, ref, onValue, update, remove
-} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+import {getDatabase,ref,onValue,update,remove} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
-  authDomain: "alarm-f3202.firebaseapp.com",
-  databaseURL: "https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "alarm-f3202",
-  storageBucket: "alarm-f3202.appspot.com",
-  messagingSenderId: "968337710801",
-  appId: "1:968337710801:web:3ada61fd08ae7944952ff0"
+const firebaseConfig={
+ apiKey:"AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
+ authDomain:"alarm-f3202.firebaseapp.com",
+ databaseURL:"https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"alarm-f3202",storageBucket:"alarm-f3202.appspot.com",
+ messagingSenderId:"968337710801",appId:"1:968337710801:web:3ada61fd08ae7944952ff0"
 };
+const app=initializeApp(firebaseConfig),db=getDatabase(app);
+const ADMIN_ACCESS_CODE="ankush1234"; // Basic screen lock only; not database security.
+const $=id=>document.getElementById(id);
+let pending={},approved={},unsubPending=null,unsubApproved=null;
 
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-
-/*
-  BASIC SCREEN LOCK ONLY.
-  Replace this value before using the page.
-  It is visible to anyone who can inspect this HTML.
-  Use Firebase Authentication + admin-only database rules for real security.
-*/
-const ADMIN_ACCESS_CODE = "ankush1234";
-
-const $ = id => document.getElementById(id);
-let submissions = {};
-let unsubscribe = null;
-
-function showToast(message){
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.style.display = "block";
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(()=>toast.style.display="none",3000);
+function toast(message){const el=$("toast");el.textContent=message;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",3200)}
+function validHttpUrl(value){if(typeof value!=="string")return "";try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function isDataImage(value){return typeof value==="string" && /^data:image\/(?:png|jpeg|jpg|webp|gif|svg\+xml);base64,/i.test(value)}
+function iconSource(value){
+ if(typeof value!=="string"||!value.trim())return "";
+ const v=value.trim();
+ if(isDataImage(v))return v;
+ if(/^https?:\/\//i.test(v))return validHttpUrl(v);
+ // Support raw base64 image strings if an older submit page saved without data URL prefix.
+ if(v.length>100 && /^[A-Za-z0-9+/=\s]+$/.test(v))return "data:image/png;base64,"+v.replace(/\s/g,"");
+ return "";
 }
-
-function safeUrl(value){
-  if(typeof value !== "string") return "";
-  try{
-    const url = new URL(value);
-    return ["https:","http:"].includes(url.protocol) ? url.href : "";
-  }catch{
-    return "";
-  }
+function apkDataSource(data){
+ // Support common field names for a data URL / Base64 APK. URL field remains supported too.
+ const candidates=[data.apkDataUrl,data.apkBase64,data.apkData,data.apkFileData,data.apkContent];
+ for(const v of candidates){
+  if(typeof v==="string"&&v.startsWith("data:application/"))return v;
+  if(typeof v==="string"&&v.length>1000&&/^[A-Za-z0-9+/=\s]+$/.test(v))return "data:application/vnd.android.package-archive;base64,"+v.replace(/\s/g,"");
+ }
+ return "";
 }
-
-function makeCell(text){
-  const td = document.createElement("td");
-  td.textContent = text || "-";
-  return td;
-}
-
-function makeButton(label, className, handler){
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "action " + className;
-  button.textContent = label;
-  button.addEventListener("click",handler);
-  return button;
-}
-
+function apkUrl(data){return validHttpUrl(data.apk)||validHttpUrl(data.apkUrl)||validHttpUrl(data.downloadUrl)}
+function makeCell(value){const td=document.createElement("td");td.textContent=value==null||value===""?"-":String(value);return td}
+function button(label,cls,fn){const b=document.createElement("button");b.type="button";b.className="action "+cls;b.textContent=label;b.addEventListener("click",fn);return b}
 function login(){
-  const value = $("adminPass").value;
-  if(value !== ADMIN_ACCESS_CODE){
-    $("loginMessage").textContent = "Incorrect access code.";
-    return;
-  }
-  $("loginMessage").textContent = "";
-  $("loginScreen").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  loadSubmissions();
+ if($("adminPass").value!==ADMIN_ACCESS_CODE){$("loginMessage").textContent="Incorrect access code.";return}
+ $("loginMessage").textContent="";$("loginScreen").classList.add("hidden");$("dashboard").classList.remove("hidden");loadData();
 }
-
-$("loginForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  login();
-});
-
-$("logoutBtn").addEventListener("click",()=>{
-  if(unsubscribe){unsubscribe();unsubscribe=null;}
-  submissions={};
-  $("dashboard").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-  $("adminPass").value="";
-});
-
-function loadSubmissions(){
-  if(unsubscribe) unsubscribe();
-
-  const appsRef = ref(db,"apps");
-  unsubscribe = onValue(appsRef,snapshot=>{
-    submissions = snapshot.val() || {};
-    updateStats();
-    renderSubmissions();
-  },error=>{
-    console.error(error);
-    $("submissionList").innerHTML =
-      "<tr><td colspan='9' class='empty'>Unable to load submissions. Check Firebase permissions.</td></tr>";
-    showToast("Firebase read failed. Check database rules.");
-  });
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();login()});
+$("logoutBtn").addEventListener("click",()=>{stopListeners();pending={};approved={};$("dashboard").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("adminPass").value="";});
+function stopListeners(){if(unsubPending){unsubPending();unsubPending=null}if(unsubApproved){unsubApproved();unsubApproved=null}}
+function loadData(){
+ stopListeners();
+ unsubPending=onValue(ref(db,"apps"),s=>{pending=s.val()||{};render()},e=>{console.error(e);toast("Cannot read apps. Check Realtime Database rules.");});
+ unsubApproved=onValue(ref(db,"approvedApps"),s=>{approved=s.val()||{};render()},e=>{console.error(e);toast("Cannot read approvedApps. Check Realtime Database rules.");});
 }
-
+function allRecords(){
+ const out=[];
+ for(const [key,data] of Object.entries(pending))if(data&&typeof data==="object")out.push({key,data,status:data.status||"Pending",node:"apps"});
+ for(const [key,data] of Object.entries(approved))if(data&&typeof data==="object")out.push({key,data,status:"Approved",node:"approvedApps"});
+ return out;
+}
 function updateStats(){
-  const values = Object.values(submissions);
-  $("totalCount").textContent = values.length;
-  $("pendingCount").textContent = values.filter(a=>(a.status||"Pending")==="Pending").length;
-  $("approvedCount").textContent = values.filter(a=>a.status==="Approved").length;
-  $("rejectedCount").textContent = values.filter(a=>a.status==="Rejected").length;
+ const records=allRecords();
+ $("totalCount").textContent=records.length;
+ $("pendingCount").textContent=records.filter(x=>x.status==="Pending").length;
+ $("approvedCount").textContent=Object.keys(approved).length;
+ $("rejectedCount").textContent=records.filter(x=>x.status==="Rejected").length;
 }
-
-function renderSubmissions(){
-  const list = $("submissionList");
-  list.replaceChildren();
-
-  const search = $("searchInput").value.trim().toLowerCase();
-  const filter = $("statusFilter").value;
-
-  const entries = Object.entries(submissions).filter(([key,a])=>{
-    const status = a.status || "Pending";
-    const searchable = [
-      key,a.appName,a.package,a.developer,a.email,a.description
-    ].join(" ").toLowerCase();
-
-    return (filter==="all" || status===filter) &&
-      searchable.includes(search);
-  });
-
-  if(!entries.length){
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.colSpan=9;
-    td.className="empty";
-    td.textContent="No matching submissions found.";
-    tr.appendChild(td);
-    list.appendChild(tr);
-    return;
-  }
-
-  entries.forEach(([key,data])=>{
-    const tr = document.createElement("tr");
-
-    // App icon and name
-    const appCell = document.createElement("td");
-    const icon = document.createElement("img");
-    icon.className="app-icon";
-    icon.alt="App icon";
-    const iconUrl=safeUrl(data.icon);
-    if(iconUrl) icon.src=iconUrl;
-    else icon.alt="No icon";
-
-    const name = document.createElement("div");
-    name.className="app-name";
-    name.textContent=data.appName || "Unnamed App";
-
-    const date = document.createElement("div");
-    date.className="small";
-    date.textContent=data.date || "";
-
-    appCell.append(icon,name,date);
-    tr.appendChild(appCell);
-
-    const packageCell = document.createElement("td");
-    packageCell.textContent=data.package || "-";
-    const version = document.createElement("div");
-    version.className="small";
-    version.textContent=data.version ? "Version "+data.version : "";
-    packageCell.appendChild(version);
-    tr.appendChild(packageCell);
-
-    tr.appendChild(makeCell(data.developer || "-"));
-    tr.appendChild(makeCell(data.email || data.contact || "-"));
-
-    const description = document.createElement("td");
-    description.textContent=data.description || "-";
-    description.style.maxWidth="220px";
-    tr.appendChild(description);
-
-    const apkCell=document.createElement("td");
-    const apkUrl=safeUrl(data.apk);
-    if(apkUrl){
-      const link=document.createElement("a");
-      link.href=apkUrl;
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-      link.textContent="Open APK ↗";
-      apkCell.appendChild(link);
-    }else{
-      apkCell.textContent="No APK link";
-    }
-    tr.appendChild(apkCell);
-
-    const statusCell=document.createElement("td");
-    const status=document.createElement("span");
-    const currentStatus=data.status || "Pending";
-    status.className="status "+currentStatus.toLowerCase();
-    status.textContent=currentStatus;
-    statusCell.appendChild(status);
-    tr.appendChild(statusCell);
-
-    tr.appendChild(makeCell(data.reason || "-"));
-
-    const actions=document.createElement("td");
-    const actionWrap=document.createElement("div");
-    actionWrap.className="actions";
-
-    if(currentStatus!=="Approved"){
-      actionWrap.appendChild(makeButton("Approve","approve",()=>approveApp(key)));
-    }
-
-    if(currentStatus!=="Rejected"){
-      actionWrap.appendChild(makeButton("Reject","reject",()=>rejectApp(key)));
-    }
-
-    if(currentStatus==="Approved"){
-      actionWrap.appendChild(makeButton("Unpublish","reject",()=>unpublishApp(key)));
-    }
-
-    actionWrap.appendChild(makeButton("Delete","delete",()=>deleteApp(key)));
-    actions.appendChild(actionWrap);
-    tr.appendChild(actions);
-
-    list.appendChild(tr);
-  });
+function render(){
+ updateStats();const list=$("submissionList");list.replaceChildren();
+ const search=$("searchInput").value.trim().toLowerCase(),filter=$("statusFilter").value;
+ const records=allRecords().filter(({key,data,status})=>{
+  const hay=[key,data.appName,data.package,data.developer,data.email,data.description].join(" ").toLowerCase();
+  return (filter==="all"||status===filter)&&hay.includes(search);
+ }).sort((a,b)=>String(b.data.date||"").localeCompare(String(a.data.date||"")));
+ if(!records.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=9;td.className="empty";td.textContent="No matching records found.";tr.append(td);list.append(tr);return}
+ for(const {key,data,status,node} of records){
+  const tr=document.createElement("tr"),appCell=document.createElement("td"),icon=document.createElement("img");
+  icon.className="app-icon";icon.alt="App icon";icon.loading="lazy";const src=iconSource(data.icon);
+  if(src){icon.src=src;icon.onerror=()=>{icon.removeAttribute("src");icon.alt="Icon unavailable"}}
+  else icon.alt="No icon saved";
+  const name=document.createElement("div");name.className="app-name";name.textContent=data.appName||"Unnamed App";
+  const date=document.createElement("div");date.className="small";date.textContent=data.date||"";
+  appCell.append(icon,name,date);tr.append(appCell);
+  const pc=makeCell(data.package||"-"),ver=document.createElement("div");ver.className="small";ver.textContent=data.version?"Version "+data.version:"";pc.append(ver);tr.append(pc);
+  tr.append(makeCell(data.developer),makeCell(data.email||data.contact));
+  const desc=makeCell(data.description);desc.style.maxWidth="220px";tr.append(desc);
+  const apkCell=document.createElement("td"),url=apkUrl(data),dataUrl=apkDataSource(data);
+  if(url){const a=document.createElement("a");a.className="link";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open APK ↗";apkCell.append(a)}
+  else if(dataUrl){const a=document.createElement("a");a.className="link";a.href=dataUrl;a.download=(data.appName||"app").replace(/[^a-z0-9_-]/gi,"_")+".apk";a.textContent="Download APK ↓";apkCell.append(a)}
+  else {apkCell.textContent=data.apkFileName?"File selected: "+data.apkFileName:"No APK supplied";}
+  tr.append(apkCell);
+  const sc=document.createElement("td"),badge=document.createElement("span");badge.className="status "+status.toLowerCase();badge.textContent=status;sc.append(badge);tr.append(sc);
+  tr.append(makeCell(data.reason));
+  const ac=document.createElement("td"),wrap=document.createElement("div");wrap.className="actions";
+  if(node==="apps"&&status!=="Approved")wrap.append(button("Approve","approve",()=>approveApp(key)));
+  if(node==="apps"&&status!=="Rejected")wrap.append(button("Reject","reject",()=>rejectApp(key)));
+  if(node==="approvedApps")wrap.append(button("Unpublish","reject",()=>unpublishApp(key)));
+  if(node==="apps")wrap.append(button("Delete","delete",()=>deletePending(key)));
+  else wrap.append(button("Delete","delete",()=>deleteApproved(key)));
+  ac.append(wrap);tr.append(ac);list.append(tr);
+ }
 }
-
 async function approveApp(key){
-  const data=submissions[key];
-  if(!data) return;
-
-  if(!safeUrl(data.apk)){
-    showToast("This submission has no valid APK download URL.");
-    return;
-  }
-
-  if(!confirm("Approve this app and publish it to the marketplace?")) return;
-
-  try{
-    const approvedData={
-      ...data,
-      status:"Approved",
-      reason:"",
-      approvedAt:new Date().toISOString()
-    };
-
-    // Atomic update: publish and remove pending entry together.
-    await update(ref(db),{
-      ["approvedApps/"+key]:approvedData,
-      ["apps/"+key]:null
-    });
-
-    showToast("App approved and published.");
-  }catch(error){
-    console.error(error);
-    showToast("Approval failed. Check Firebase admin permissions.");
-  }
+ const data=pending[key];if(!data)return;
+ if(!confirm("Approve this app and publish it to the marketplace?"))return;
+ try{
+  const approvedData={...data,status:"Approved",reason:"",approvedAt:new Date().toISOString()};
+  // Publish to approvedApps and remove only the pending copy in one atomic update.
+  await update(ref(db),{["approvedApps/"+key]:approvedData,["apps/"+key]:null});
+  toast("App approved and published. It remains in approvedApps.");
+ }catch(e){console.error(e);toast("Approval failed. Check database write permissions.");}
 }
-
 async function rejectApp(key){
-  const reason=prompt("Enter the reason for rejection:");
-  if(reason===null || !reason.trim()) return;
-
-  try{
-    await update(ref(db,"apps/"+key),{
-      status:"Rejected",
-      reason:reason.trim()
-    });
-    showToast("Submission rejected.");
-  }catch(error){
-    console.error(error);
-    showToast("Could not reject submission. Check permissions.");
-  }
+ const reason=prompt("Enter the reason for rejection:");if(reason===null||!reason.trim())return;
+ try{await update(ref(db,"apps/"+key),{status:"Rejected",reason:reason.trim()});toast("Submission rejected.");}
+ catch(e){console.error(e);toast("Reject failed. Check database rules.");}
 }
-
 async function unpublishApp(key){
-  if(!confirm("Remove this app from the public marketplace?")) return;
-
-  try{
-    // Move it back to submissions as Rejected for review.
-    const data = await getSubmissionForUnpublish(key);
-    if(!data) return;
-
-    await update(ref(db),{
-      ["approvedApps/"+key]:null,
-      ["apps/"+key]:{
-        ...data,
-        status:"Rejected",
-        reason:"Unpublished by admin."
-      }
-    });
-    showToast("App unpublished and returned to submissions.");
-  }catch(error){
-    console.error(error);
-    showToast("Could not unpublish app.");
-  }
+ const data=approved[key];if(!data)return;
+ if(!confirm("Unpublish this app? It will be moved back to apps as Rejected."))return;
+ try{await update(ref(db),{["approvedApps/"+key]:null,["apps/"+key]:{...data,status:"Rejected",reason:"Unpublished by admin.",unpublishedAt:new Date().toISOString()}});toast("App unpublished and returned to submissions.");}
+ catch(e){console.error(e);toast("Unpublish failed. Check database rules.");}
 }
-
-async function getSubmissionForUnpublish(key){
-  // Use the currently displayed approved record if available.
-  // This dashboard only loads the apps node, so ask the admin to
-  // use Firebase Console or a dedicated approved-app management view.
-  showToast("Unpublish needs the approved record. Use Firebase Console or add an approvedApps listener.");
-  return null;
+async function deletePending(key){
+ if(!confirm("Permanently delete this pending/rejected submission?"))return;
+ try{await remove(ref(db,"apps/"+key));toast("Submission deleted.");}
+ catch(e){console.error(e);toast("Delete failed. Check database rules.");}
 }
-
-async function deleteApp(key){
-  if(!confirm("Permanently delete this submission from the database?")) return;
-
-  try{
-    await remove(ref(db,"apps/"+key));
-    showToast("Submission deleted.");
-  }catch(error){
-    console.error(error);
-    showToast("Delete failed. Check Firebase permissions.");
-  }
+async function deleteApproved(key){
+ if(!confirm("Permanently delete this published app from approvedApps?"))return;
+ try{await remove(ref(db,"approvedApps/"+key));toast("Published app deleted.");}
+ catch(e){console.error(e);toast("Delete failed. Check database rules.");}
 }
-
-$("searchInput").addEventListener("input",renderSubmissions);
-$("statusFilter").addEventListener("change",renderSubmissions);
-$("refreshBtn").addEventListener("click",()=>{
-  updateStats();
-  renderSubmissions();
-  showToast("Dashboard refreshed.");
-});
+$("searchInput").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
+$("refreshBtn").addEventListener("click",()=>{loadData();toast("Refreshing database records...")});
 </script>
 </body>
 </html>
