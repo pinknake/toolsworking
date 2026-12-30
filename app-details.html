@@ -514,6 +514,28 @@ function safeUrl(value) {
   return "";
 }
 
+  function safeImageSrc(value) {
+  if (typeof value !== "string") return "";
+
+  const input = value.trim();
+
+  // Firebase Base64 image support
+  if (/^data:image\/(?:jpeg|jpg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(input)) {
+    return input;
+  }
+
+  // Normal hosted image URL support
+  try {
+    const url = new URL(input, location.href);
+
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch {}
+
+  return "";
+}
+
 function showError() {
   $("loading").hidden = true;
   $("appContent").hidden = true;
@@ -543,10 +565,11 @@ $("themeBtn").addEventListener("click", () => {
 // Icon
 function displayIcon(value) {
   const image = $("appIcon");
-  const url = safeUrl(value);
+  const imageSrc = safeImageSrc(value);
 
-  if (url) {
-    image.src = url;
+  if (imageSrc) {
+    image.src = imageSrc;
+    image.alt = "Application icon";
   } else {
     image.removeAttribute("src");
     image.alt = "App icon unavailable";
@@ -557,7 +580,7 @@ function displayIcon(value) {
     image.alt = "Application icon unavailable";
   };
 }
-
+  
 // App information
 function displayApp(app) {
   currentApp = app;
@@ -619,11 +642,14 @@ function displayScreenshots(items) {
   const panel = $("screenshotsPanel");
   const container = $("screenshots");
 
+  container.replaceChildren();
+
   items.forEach(item => {
-    const url = safeUrl(item);
+    const url = safeImageSrc(item);
     if (!url) return;
 
     const img = document.createElement("img");
+
     img.className = "screenshot";
     img.src = url;
     img.alt = "Application screenshot";
@@ -634,9 +660,7 @@ function displayScreenshots(items) {
     container.appendChild(img);
   });
 
-  if (container.children.length) {
-    panel.hidden = false;
-  }
+  panel.hidden = container.children.length === 0;
 }
 
 // Rating
