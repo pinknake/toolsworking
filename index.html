@@ -3,370 +3,529 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f8fc">
-<meta name="description" content="Discover, explore and install apps on BharatVerse App Store.">
-<title>BharatVerse — App Marketplace</title>
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Discover amazing apps from the BharatVerse community.">
+<title>BharatVerse — Discover What's Next</title>
 
 <style>
-:root {
-  --bg:#f6f7fb;
-  --surface:#ffffff;
-  --surface2:#f0f2f8;
+:root{
+  --bg:#f5f7fb;
+  --surface:#fff;
+  --surface2:#f0f3f8;
   --text:#172033;
   --muted:#778198;
   --primary:#e04435;
-  --primary2:#ff735d;
-  --border:#e9ebf2;
-  --shadow:0 8px 30px rgba(30,40,70,.07);
+  --primary2:#ff765e;
+  --border:#e8ebf2;
+  --shadow:0 12px 35px rgba(25,35,60,.07);
   --green:#159b68;
+  --nav:rgba(255,255,255,.9);
 }
-body.dark {
-  --bg:#101522;
-  --surface:#1a2232;
-  --surface2:#242e41;
-  --text:#f1f4fb;
-  --muted:#a1acc0;
-  --border:#303b50;
-  --shadow:0 8px 30px rgba(0,0,0,.2);
+body.dark{
+  --bg:#0d1421;
+  --surface:#151f30;
+  --surface2:#202c40;
+  --text:#f3f5fb;
+  --muted:#9ba8bd;
+  --border:#29364b;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+  --nav:rgba(21,31,48,.92);
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
   margin:0;
   font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
-  transition:.25s;
+  transition:background .25s,color .25s;
 }
-button,input {font:inherit}
-button,a { -webkit-tap-highlight-color:transparent }
-button {cursor:pointer}
-a {text-decoration:none;color:inherit}
-
-.topbar {
-  height:72px;
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topbar{
+  height:74px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   padding:0 6%;
-  background:var(--surface);
+  background:var(--nav);
   border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:30;
+  backdrop-filter:blur(18px);
 }
-.brand {
+.brand{
   display:flex;
   align-items:center;
   gap:11px;
-  font-size:19px;
-  font-weight:850;
-  letter-spacing:-.6px;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.8px;
 }
-.brand-logo {
-  width:42px;height:42px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#ed4435,#ff9062);
-  display:grid;place-items:center;
-  color:white;font-size:23px;
-  box-shadow:0 5px 15px #e0443540;
+.brand-logo{
+  width:43px;height:43px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#e04435,#ff9062);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:23px;
+  box-shadow:0 6px 18px #e0443540;
 }
-.brand span {color:var(--primary)}
-.top-actions {display:flex;gap:10px}
-.icon-btn {
+.brand-name span{color:var(--primary)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-link{
+  padding:11px 16px;
+  border-radius:11px;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:13px;
+  font-weight:750;
+}
+.icon-btn{
   border:1px solid var(--border);
   background:var(--surface2);
   color:var(--text);
   width:42px;height:42px;
   border-radius:12px;
+  font-size:17px;
 }
-.hero {
-  margin:26px auto 0;
-  width:88%;
-  max-width:1250px;
-  min-height:270px;
-  border-radius:25px;
-  padding:45px 6%;
-  background:linear-gradient(120deg,#a92330,#e04435 55%,#ff8060);
+.hero-wrap{
+  padding:28px 6% 0;
+}
+.hero{
+  max-width:1320px;
+  margin:auto;
+  min-height:340px;
+  border-radius:27px;
+  padding:54px 6%;
   color:white;
   position:relative;
   overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 20%,#ffb18b55,transparent 27%),
+    radial-gradient(circle at 75% 100%,#7d162c80,transparent 35%),
+    linear-gradient(120deg,#781d35,#d93638 55%,#ff795c);
 }
-.hero:after {
+.hero:before{
+  content:"";
+  position:absolute;
+  width:330px;height:330px;
+  border:1px solid #ffffff25;
+  border-radius:50%;
+  right:8%;top:5px;
+  box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06;
+}
+.hero:after{
   content:"🇮🇳";
   position:absolute;
-  right:8%;top:50%;
+  right:12%;top:50%;
   transform:translateY(-50%);
-  font-size:110px;
-  opacity:.18;
+  font-size:125px;
+  opacity:.2;
 }
-.hero-content {position:relative;z-index:1;max-width:600px}
-.eyebrow {
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2px;
-  opacity:.85;
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:650px;
 }
-.hero h1 {
-  font-size:clamp(30px,5vw,49px);
-  line-height:1.12;
-  margin:13px 0;
-  letter-spacing:-1.5px;
-}
-.hero p {font-size:15px;opacity:.9;line-height:1.7}
-.hero-btn {
+.eyebrow{
   display:inline-flex;
-  margin-top:12px;
-  padding:12px 20px;
-  border-radius:12px;
-  background:white;color:#c52e35;
-  font-weight:750;
+  align-items:center;
+  gap:8px;
+  background:#ffffff20;
+  border:1px solid #ffffff30;
+  padding:8px 12px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:1.5px;
 }
-.main {
+.hero h1{
+  font-size:clamp(35px,5vw,58px);
+  line-height:1.08;
+  margin:20px 0 14px;
+  letter-spacing:-2px;
+}
+.hero p{
+  max-width:490px;
+  font-size:15px;
+  line-height:1.8;
+  opacity:.9;
+  margin:0;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px;
+  margin-top:25px;
+}
+.hero-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 19px;
+  border-radius:12px;
+  background:white;
+  color:#b72c35;
+  font-weight:850;
+  font-size:13px;
+}
+.hero-btn.secondary{
+  background:#ffffff18;
+  border:1px solid #ffffff55;
+  color:white;
+}
+.main{
   width:88%;
   max-width:1250px;
-  margin:35px auto;
+  margin:42px auto;
 }
-.section-heading {
+.intro-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:15px;
+  margin-bottom:20px;
+}
+.section-kicker{
+  font-size:11px;
+  color:var(--primary);
+  font-weight:850;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.section-heading h2{
+  font-size:27px;
+  letter-spacing:-.8px;
+  margin:6px 0;
+}
+.section-heading p{
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+.count-pill{
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.discovery-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:25px 0 34px;
+}
+.discovery-item{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:18px;
+  gap:13px;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--surface);
 }
-.section-heading h2 {font-size:23px;margin:0;letter-spacing:-.5px}
-.section-heading p {color:var(--muted);font-size:13px;margin:5px 0}
-.count {
+.discovery-icon{
+  width:43px;height:43px;
+  display:grid;
+  place-items:center;
   background:var(--surface2);
+  border-radius:13px;
+  font-size:20px;
+  flex-shrink:0;
+}
+.discovery-item strong{
+  display:block;
+  font-size:13px;
+  margin-bottom:4px;
+}
+.discovery-item small{
   color:var(--muted);
-  padding:7px 12px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:700;
+  font-size:11px;
 }
-.toolbar {
+.toolbar{
   display:flex;
-  gap:12px;
-  margin-bottom:18px;
+  gap:11px;
+  margin:23px 0 15px;
 }
-.search-wrap {
+.search-wrap{
   flex:1;
+  min-width:0;
   position:relative;
 }
-.search-wrap span {
+.search-icon{
   position:absolute;
-  left:15px;top:50%;
+  left:16px;top:50%;
   transform:translateY(-50%);
-  font-size:17px;
+  font-size:18px;
+  color:var(--muted);
 }
-.search-wrap input {
+.search-wrap input{
   width:100%;
-  height:49px;
+  height:52px;
   border:1px solid var(--border);
   background:var(--surface);
   color:var(--text);
-  border-radius:13px;
-  padding:0 15px 0 44px;
+  border-radius:14px;
+  padding:0 16px 0 46px;
   outline:none;
 }
-.search-wrap input:focus {
+.search-wrap input:focus{
   border-color:var(--primary);
   box-shadow:0 0 0 3px #e0443515;
 }
-.sort-select {
+.sort-select{
+  height:52px;
   border:1px solid var(--border);
   background:var(--surface);
   color:var(--text);
-  padding:0 12px;
-  border-radius:13px;
+  padding:0 14px;
+  border-radius:14px;
   outline:none;
-  max-width:150px;
 }
-.categories {
+.categories{
   display:flex;
   gap:9px;
   overflow-x:auto;
-  padding:3px 0 17px;
+  padding:4px 0 19px;
   scrollbar-width:none;
 }
-.categories::-webkit-scrollbar {display:none}
-.category {
+.categories::-webkit-scrollbar{display:none}
+.category{
   flex-shrink:0;
-  padding:9px 16px;
+  padding:10px 16px;
   border:1px solid var(--border);
   border-radius:30px;
   background:var(--surface);
   color:var(--muted);
-  font-size:13px;
-  font-weight:650;
+  font-size:12px;
+  font-weight:750;
+  transition:.2s;
 }
-.category.active {
+.category.active{
   background:var(--primary);
   color:white;
   border-color:var(--primary);
+  box-shadow:0 5px 14px #e0443530;
 }
-.grid {
+.grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
-  gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+  gap:17px;
 }
-.card {
+.card{
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:19px;
+  border-radius:20px;
   padding:19px;
   box-shadow:var(--shadow);
-  transition:transform .2s,border-color .2s;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
   min-width:0;
+  display:flex;
+  flex-direction:column;
 }
-.card:hover {
+.card:hover{
   transform:translateY(-4px);
-  border-color:#e0443560;
+  border-color:#e0443570;
+  box-shadow:0 17px 38px rgba(25,35,60,.11);
 }
-.card-top {
+.card-top{
   display:flex;
   align-items:center;
   gap:13px;
 }
-.app-icon {
+.app-icon{
   width:65px;height:65px;
-  border-radius:17px;
+  border-radius:18px;
   object-fit:cover;
   background:var(--surface2);
   border:1px solid var(--border);
   flex-shrink:0;
 }
-.app-info {min-width:0}
-.app-info h3 {
+.app-info{min-width:0;flex:1}
+.app-info h3{
   font-size:16px;
   margin:0 0 6px;
   overflow-wrap:anywhere;
 }
-.app-category {
-  font-size:11px;
+.app-category{
+  display:inline-block;
+  font-size:10px;
   color:var(--primary);
-  font-weight:750;
+  background:#e0443510;
+  padding:5px 8px;
+  border-radius:6px;
+  font-weight:850;
 }
-.app-description {
+.app-description{
   color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  min-height:62px;
+  font-size:12px;
+  line-height:1.7;
+  min-height:61px;
   margin:17px 0 12px;
   overflow-wrap:anywhere;
 }
-.app-meta {
+.developer{
   font-size:11px;
   color:var(--muted);
-  padding-bottom:14px;
-  border-bottom:1px solid var(--border);
-  overflow-wrap:anywhere;
+  margin:0 0 11px;
 }
-.card-actions {
+.developer strong{color:var(--text)}
+.app-meta{
+  font-size:10px;
+  color:var(--muted);
+  padding:12px 0 0;
+  border-top:1px solid var(--border);
+  overflow-wrap:anywhere;
+  margin-top:auto;
+}
+.card-actions{
   display:flex;
   gap:8px;
   margin-top:14px;
 }
-.action {
+.action{
   border:0;
   border-radius:10px;
-  padding:10px 12px;
-  font-size:12px;
-  font-weight:750;
+  padding:11px 12px;
+  font-size:11px;
+  font-weight:850;
   text-align:center;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
 }
-.install {
+.install{
   flex:1;
   background:var(--primary);
   color:white;
 }
-.details {
+.install:hover{background:#c9322a}
+.install:disabled{
+  opacity:.48;
+  cursor:not-allowed;
+}
+.details{
   background:var(--surface2);
   color:var(--text);
 }
-.share {
+.share{
   width:39px;
   background:var(--surface2);
   color:var(--text);
 }
-.state {
+.state{
   grid-column:1/-1;
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:18px;
-  padding:45px 15px;
+  border-radius:19px;
+  padding:48px 15px;
   text-align:center;
   color:var(--muted);
 }
-.state-icon {font-size:38px;margin-bottom:10px}
-.state h3 {color:var(--text);margin:5px}
-.state p {font-size:13px}
-.spinner {
-  width:29px;height:29px;
+.state-icon{font-size:38px;margin-bottom:10px}
+.state h3{color:var(--text);margin:7px}
+.state p{font-size:13px;line-height:1.6}
+.spinner{
+  width:30px;height:30px;
   border:3px solid var(--border);
   border-top-color:var(--primary);
   border-radius:50%;
   animation:spin .8s linear infinite;
-  margin:0 auto 13px;
+  margin:0 auto 14px;
 }
-@keyframes spin {to{transform:rotate(360deg)}}
-.bottom-banner {
-  background:var(--surface);
+@keyframes spin{to{transform:rotate(360deg)}}
+.bottom-banner{
+  background:linear-gradient(120deg,var(--surface),var(--surface2));
   border:1px solid var(--border);
-  border-radius:18px;
-  padding:24px;
-  margin-top:35px;
+  border-radius:20px;
+  padding:27px;
+  margin-top:38px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:15px;
 }
-.bottom-banner h3 {margin:0 0 6px}
-.bottom-banner p {color:var(--muted);font-size:13px;margin:0}
-.submit-link {
+.bottom-banner h3{
+  margin:0 0 7px;
+  font-size:19px;
+}
+.bottom-banner p{
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+  line-height:1.6;
+}
+.submit-link{
   background:var(--primary);
   color:white;
-  padding:11px 16px;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:750;
+  padding:13px 17px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:850;
   white-space:nowrap;
 }
-footer {
-  margin-top:45px;
+footer{
+  margin-top:55px;
   background:var(--surface);
   border-top:1px solid var(--border);
-  padding:27px 6%;
+  padding:30px 6%;
   text-align:center;
   color:var(--muted);
   font-size:12px;
-  line-height:2;
+  line-height:2.1;
 }
-footer a {color:var(--primary);font-weight:700}
-
-@media(max-width:600px) {
-  .topbar {height:62px;padding:0 5%}
-  .brand {font-size:16px}
-  .brand-logo {width:36px;height:36px}
-  .hero {
-    width:92%;min-height:245px;
-    padding:30px 23px;
-    border-radius:19px;
+footer strong{color:var(--text);font-size:15px}
+footer a{color:var(--primary);font-weight:800}
+.footer-links{margin:8px 0}
+@media(max-width:700px){
+  .topbar{height:65px;padding:0 4%}
+  .brand{font-size:17px}
+  .brand-logo{width:38px;height:38px}
+  .top-link{display:none}
+  .hero-wrap{padding:17px 4% 0}
+  .hero{
+    min-height:300px;
+    padding:34px 24px;
+    border-radius:21px;
   }
-  .hero:after {right:3%;font-size:70px}
-  .hero p {max-width:75%}
-  .main {width:92%;margin-top:27px}
-  .toolbar {flex-wrap:wrap}
-  .sort-select {height:45px;max-width:100%}
-  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .card {padding:12px;border-radius:15px}
-  .app-icon {width:48px;height:48px;border-radius:13px}
-  .app-info h3 {font-size:13px}
-  .app-description {font-size:11px;min-height:74px}
-  .app-meta {font-size:10px}
-  .action {padding:9px 6px;font-size:10px}
-  .card-actions {gap:5px}
-  .share {width:32px}
-  .bottom-banner {align-items:flex-start;flex-direction:column}
+  .hero:before{right:-150px;top:20px}
+  .hero:after{right:5%;font-size:75px;top:77%}
+  .hero h1{font-size:38px}
+  .hero p{max-width:75%;font-size:13px}
+  .main{width:92%;margin:32px auto}
+  .section-heading h2{font-size:23px}
+  .discovery-strip{grid-template-columns:1fr;gap:9px;margin:20px 0 28px}
+  .discovery-item{padding:12px}
+  .toolbar{flex-wrap:wrap}
+  .search-wrap{flex-basis:100%}
+  .sort-select{width:100%;height:46px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:12px;border-radius:16px}
+  .card-top{align-items:flex-start;gap:9px}
+  .app-icon{width:48px;height:48px;border-radius:13px}
+  .app-info h3{font-size:12px}
+  .app-category{font-size:9px;padding:4px 6px}
+  .app-description{font-size:10px;min-height:78px;margin:13px 0 9px}
+  .developer{font-size:9px;overflow-wrap:anywhere}
+  .app-meta{font-size:9px}
+  .action{padding:9px 5px;font-size:9px}
+  .card-actions{gap:5px}
+  .share{width:30px}
+  .bottom-banner{align-items:flex-start;flex-direction:column;padding:21px}
+  .submit-link{width:100%;text-align:center}
+}
+@media(max-width:360px){
+  .grid{grid-template-columns:1fr}
+  .app-description{min-height:auto}
 }
 </style>
 </head>
@@ -374,44 +533,83 @@ footer a {color:var(--primary);font-weight:700}
 <body>
 
 <header class="topbar">
-  <div class="brand">
+  <a class="brand" href="#">
     <div class="brand-logo">🇮🇳</div>
-    Bharat<span>Verse</span>
-  </div>
+    <div class="brand-name">Bharat<span>Verse</span></div>
+  </a>
+
   <div class="top-actions">
-    <button class="icon-btn" id="shareStore" title="Share Store">↗</button>
-    <button class="icon-btn" id="themeToggle" title="Change Theme">🌙</button>
+    <a class="top-link" href="submit5.html">Submit an App +</a>
+    <button class="icon-btn" id="shareStore" title="Share BharatVerse" aria-label="Share BharatVerse">↗</button>
+    <button class="icon-btn" id="themeToggle" title="Change Theme" aria-label="Change theme">🌙</button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">WELCOME TO BHARATVERSE</div>
-    <h1>Discover Apps.<br>Explore Possibilities.</h1>
-    <p>Your destination to discover and explore apps from the BharatVerse community.</p>
-    <a href="#explore" class="hero-btn">Explore Apps →</a>
+<section class="hero-wrap">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">✦ THE BHARATVERSE COMMUNITY</div>
+      <h1>Discover Apps.<br>Explore More.</h1>
+      <p>
+        Explore useful applications, discover independent creators
+        and find something new for your everyday digital life.
+      </p>
+      <div class="hero-actions">
+        <a href="#explore" class="hero-btn">Explore Marketplace →</a>
+        <a href="submit5.html" class="hero-btn secondary">Publish Your App +</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <main class="main" id="explore">
 
-  <div class="section-heading">
-    <div>
-      <h2>Explore Applications</h2>
-      <p>Find something useful for your everyday life.</p>
+  <div class="intro-row">
+    <div class="section-heading">
+      <div class="section-kicker">Explore the collection</div>
+      <h2>Find Your Next App</h2>
+      <p>Discover applications from the BharatVerse community.</p>
     </div>
-    <span class="count" id="appCount">Loading...</span>
+    <span class="count-pill" id="appCount">Loading apps...</span>
   </div>
+
+  <section class="discovery-strip">
+    <div class="discovery-item">
+      <div class="discovery-icon">📱</div>
+      <div>
+        <strong>Discover Apps</strong>
+        <small>Explore the app collection</small>
+      </div>
+    </div>
+    <div class="discovery-item">
+      <div class="discovery-icon">🚀</div>
+      <div>
+        <strong>Independent Creators</strong>
+        <small>Discover community projects</small>
+      </div>
+    </div>
+    <div class="discovery-item">
+      <div class="discovery-icon">✨</div>
+      <div>
+        <strong>One Marketplace</strong>
+        <small>Explore in one place</small>
+      </div>
+    </div>
+  </section>
 
   <div class="toolbar">
     <div class="search-wrap">
-      <span>⌕</span>
-      <input id="searchInput" type="search"
+      <span class="search-icon">⌕</span>
+      <input
+        id="searchInput"
+        type="search"
         placeholder="Search apps, developers, categories..."
-        autocomplete="off">
+        autocomplete="off"
+        aria-label="Search applications"
+      >
     </div>
 
-    <select class="sort-select" id="sortSelect">
+    <select class="sort-select" id="sortSelect" aria-label="Sort applications">
       <option value="default">Default order</option>
       <option value="az">Name: A–Z</option>
       <option value="za">Name: Z–A</option>
@@ -425,15 +623,15 @@ footer a {color:var(--primary);font-weight:700}
   <div class="grid" id="appGrid">
     <div class="state">
       <div class="spinner"></div>
-      <h3>Loading applications</h3>
-      <p>Connecting to BharatVerse...</p>
+      <h3>Loading BharatVerse</h3>
+      <p>Connecting to the marketplace...</p>
     </div>
   </div>
 
   <section class="bottom-banner">
     <div>
-      <h3>Have an app to share?</h3>
-      <p>Submit your application to the BharatVerse marketplace.</p>
+      <h3>Have something amazing to share?</h3>
+      <p>Bring your application to the BharatVerse community.</p>
     </div>
     <a class="submit-link" href="submit5.html">Submit Your App →</a>
   </section>
@@ -441,10 +639,12 @@ footer a {color:var(--primary);font-weight:700}
 </main>
 
 <footer>
-  <strong>BharatVerse App Store</strong><br>
-  Discover. Explore. Connect.<br>
-  <a href="submit5.html">Submit App</a> ·
-  <a href="myapp3.html">My Apps</a><br>
+  <strong>🇮🇳 BharatVerse App Store</strong><br>
+  Discover. Explore. Connect.
+  <div class="footer-links">
+    <a href="submit5.html">Submit App</a> ·
+    <a href="myapp3.html">My Apps</a>
+  </div>
   © <span id="year"></span> BharatVerse. All rights reserved.
 </footer>
 
@@ -455,7 +655,7 @@ import { initializeApp }
 import { getDatabase, ref, onValue }
   from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
 
-// Existing Firebase project — preserved.
+// Existing Firebase project preserved.
 const firebaseConfig = {
   apiKey: "AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
   authDomain: "alarm-f3202.firebaseapp.com",
@@ -475,45 +675,83 @@ const categories = document.getElementById("categories");
 let allApps = [];
 let selectedCategory = "all";
 
-// Helpers
+// Safe text helper
 function safeText(value, fallback = "") {
   return typeof value === "string" ? value : fallback;
 }
 
+// Safe HTTP/HTTPS URL helper
 function safeUrl(value) {
-  if (typeof value !== "string") return "";
+  if (typeof value !== "string" || !value.trim()) return "";
+
   try {
-    const url = new URL(value, location.href);
+    const url = new URL(value.trim(), location.href);
+
     if (url.protocol === "https:" || url.protocol === "http:") {
       return url.href;
     }
   } catch {}
+
   return "";
 }
 
+// Accept hosted images and Base64 images from submit5.html.
+function safeImageSrc(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+
+  const input = value.trim();
+
+  if (/^data:image\/(?:jpeg|jpg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(input)) {
+    return input;
+  }
+
+  return safeUrl(input);
+}
+
 function makeElement(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
+  const element = document.createElement(tag);
+
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+
+  return element;
+}
+
+function showState(icon, heading, message) {
+  grid.replaceChildren();
+
+  const state = makeElement("div", "state");
+  state.appendChild(makeElement("div", "state-icon", icon));
+  state.appendChild(makeElement("h3", "", heading));
+  state.appendChild(makeElement("p", "", message));
+
+  grid.appendChild(state);
 }
 
 // Theme
-const savedTheme = localStorage.getItem("bv-theme");
-if (savedTheme === "dark") document.body.classList.add("dark");
+try {
+  if (localStorage.getItem("bv-theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+} catch {}
 
 function updateThemeButton() {
   document.getElementById("themeToggle").textContent =
     document.body.classList.contains("dark") ? "☀️" : "🌙";
 }
+
 updateThemeButton();
 
 document.getElementById("themeToggle").addEventListener("click", () => {
   document.body.classList.toggle("dark");
-  localStorage.setItem(
-    "bv-theme",
-    document.body.classList.contains("dark") ? "dark" : "light"
-  );
+
+  try {
+    localStorage.setItem(
+      "bv-theme",
+      document.body.classList.contains("dark") ? "dark" : "light"
+    );
+  } catch {}
+
   updateThemeButton();
 });
 
@@ -547,29 +785,45 @@ document.getElementById("shareStore").addEventListener("click", () => {
 function renderCategories() {
   const values = new Set();
 
-  allApps.forEach(app => {
+  allApps.forEach(({app}) => {
     const category = safeText(app.category, "Other").trim();
     if (category) values.add(category);
   });
 
   categories.replaceChildren();
 
-  const allButton = makeElement("button", "category active", "All Apps");
+  const allButton = makeElement("button", "category", "All Apps");
   allButton.dataset.category = "all";
   categories.appendChild(allButton);
 
-  [...values].sort().forEach(category => {
+  [...values].sort((a,b) => a.localeCompare(b)).forEach(category => {
     const button = makeElement("button", "category", category);
     button.dataset.category = category;
     categories.appendChild(button);
   });
 
+  // If a selected category no longer exists, reset the filter.
+  if (
+    selectedCategory !== "all" &&
+    !values.has(selectedCategory)
+  ) {
+    selectedCategory = "all";
+  }
+
   categories.querySelectorAll(".category").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === selectedCategory
+    );
+
     button.addEventListener("click", () => {
       selectedCategory = button.dataset.category;
 
       categories.querySelectorAll(".category").forEach(item => {
-        item.classList.toggle("active", item === button);
+        item.classList.toggle(
+          "active",
+          item.dataset.category === selectedCategory
+        );
       });
 
       renderApps();
@@ -586,28 +840,53 @@ function createAppCard(id, app) {
   img.alt = safeText(app.appName, "Application") + " icon";
   img.loading = "lazy";
 
-  const iconUrl = safeUrl(app.icon);
-  if (iconUrl) img.src = iconUrl;
+  const iconUrl = safeImageSrc(app.icon);
+
+  if (iconUrl) {
+    img.src = iconUrl;
+  } else {
+    img.alt = "App icon unavailable";
+  }
+
   img.onerror = () => {
     img.removeAttribute("src");
-    img.alt = "📱 App icon unavailable";
+    img.alt = "App icon unavailable";
   };
 
   const info = makeElement("div", "app-info");
+
   info.appendChild(makeElement(
-    "h3", "", safeText(app.appName, "Unnamed App")
+    "h3",
+    "",
+    safeText(app.appName, "Unnamed App")
   ));
+
   info.appendChild(makeElement(
-    "div", "app-category", safeText(app.category, "Other")
+    "div",
+    "app-category",
+    safeText(app.category, "Other")
   ));
 
   top.append(img, info);
   card.appendChild(top);
 
   card.appendChild(makeElement(
-    "p", "app-description",
-    safeText(app.description, "Discover this application on BharatVerse.")
+    "p",
+    "app-description",
+    safeText(
+      app.description,
+      "Discover this application on BharatVerse."
+    )
   ));
+
+  const developer = safeText(app.developer, "").trim();
+
+  if (developer) {
+    const developerLine = makeElement("p", "developer");
+    developerLine.appendChild(document.createTextNode("By "));
+    developerLine.appendChild(makeElement("strong", "", developer));
+    card.appendChild(developerLine);
+  }
 
   const meta = [
     safeText(app.package, ""),
@@ -615,16 +894,19 @@ function createAppCard(id, app) {
   ].filter(Boolean).join(" · ");
 
   card.appendChild(makeElement(
-    "div", "app-meta", meta || "Available on BharatVerse"
+    "div",
+    "app-meta",
+    meta || "Available on BharatVerse"
   ));
 
   const actions = makeElement("div", "card-actions");
 
   const apkUrl = safeUrl(app.apk);
+
   const install = makeElement(
     apkUrl ? "a" : "button",
     "action install",
-    "↓ Install"
+    apkUrl ? "↓ Install" : "Not available"
   );
 
   if (apkUrl) {
@@ -633,16 +915,18 @@ function createAppCard(id, app) {
     install.rel = "noopener noreferrer";
   } else {
     install.disabled = true;
-    install.textContent = "Not available";
+    install.title = app.apkFileName
+      ? "An APK filename is saved, but no download URL is available."
+      : "No APK download link has been provided.";
   }
 
   const details = makeElement("a", "action details", "Details");
   details.href = "app-details.html?id=" + encodeURIComponent(id);
-  details.target = "_blank";
-  details.rel = "noopener noreferrer";
 
   const share = makeElement("button", "action share", "↗");
+  share.type = "button";
   share.title = "Share application";
+  share.setAttribute("aria-label", "Share " + safeText(app.appName));
 
   share.addEventListener("click", () => {
     const appUrl = new URL(
@@ -650,7 +934,10 @@ function createAppCard(id, app) {
       location.href
     ).href;
 
-    shareContent(safeText(app.appName, "BharatVerse App"), appUrl);
+    shareContent(
+      safeText(app.appName, "BharatVerse App"),
+      appUrl
+    );
   });
 
   actions.append(install, details, share);
@@ -659,7 +946,7 @@ function createAppCard(id, app) {
   return card;
 }
 
-// Search, filter and sorting
+// Search, category filtering and sorting
 function renderApps() {
   const query = searchInput.value.trim().toLowerCase();
 
@@ -667,12 +954,14 @@ function renderApps() {
     const name = safeText(app.appName).toLowerCase();
     const description = safeText(app.description).toLowerCase();
     const packageName = safeText(app.package).toLowerCase();
+    const developer = safeText(app.developer).toLowerCase();
     const category = safeText(app.category, "Other");
 
     const matchesSearch =
       name.includes(query) ||
       description.includes(query) ||
       packageName.includes(query) ||
+      developer.includes(query) ||
       category.toLowerCase().includes(query);
 
     const matchesCategory =
@@ -684,28 +973,29 @@ function renderApps() {
 
   if (sortSelect.value === "az") {
     filtered.sort((a,b) =>
-      safeText(a.app.appName).localeCompare(safeText(b.app.appName))
+      safeText(a.app.appName).localeCompare(
+        safeText(b.app.appName)
+      )
     );
   }
 
   if (sortSelect.value === "za") {
     filtered.sort((a,b) =>
-      safeText(b.app.appName).localeCompare(safeText(a.app.appName))
+      safeText(b.app.appName).localeCompare(
+        safeText(a.app.appName)
+      )
     );
   }
 
   count.textContent = filtered.length + " Apps";
-
   grid.replaceChildren();
 
   if (!filtered.length) {
-    const empty = makeElement("div", "state");
-    empty.appendChild(makeElement("div", "state-icon", "🔍"));
-    empty.appendChild(makeElement("h3", "", "No apps found"));
-    empty.appendChild(makeElement(
-      "p", "", "Try another search or select a different category."
-    ));
-    grid.appendChild(empty);
+    showState(
+      "🔍",
+      "No apps found",
+      "Try another search or select a different category."
+    );
     return;
   }
 
@@ -717,7 +1007,7 @@ function renderApps() {
 searchInput.addEventListener("input", renderApps);
 sortSelect.addEventListener("change", renderApps);
 
-// Firebase connection and live updates
+// Firebase live marketplace
 try {
   const firebaseApp = initializeApp(firebaseConfig);
   const db = getDatabase(firebaseApp);
@@ -741,43 +1031,34 @@ try {
     renderApps();
 
     if (!allApps.length) {
-      grid.replaceChildren();
-
-      const empty = makeElement("div", "state");
-      empty.appendChild(makeElement("div", "state-icon", "📱"));
-      empty.appendChild(makeElement("h3", "", "No approved apps yet"));
-      empty.appendChild(makeElement(
-        "p", "", "New approved applications will appear here."
-      ));
-
-      grid.appendChild(empty);
+      showState(
+        "📱",
+        "No approved apps yet",
+        "New approved applications will appear here."
+      );
+      count.textContent = "0 Apps";
     }
   }, error => {
     console.error("Firebase read error:", error);
 
-    grid.replaceChildren();
-    const state = makeElement("div", "state");
-    state.appendChild(makeElement("div", "state-icon", "⚠️"));
-    state.appendChild(makeElement("h3", "", "Unable to load applications"));
-    state.appendChild(makeElement(
-      "p", "", "Check your internet connection and Firebase database permissions."
-    ));
+    showState(
+      "⚠️",
+      "Unable to load applications",
+      "Check your internet connection and Firebase database permissions."
+    );
 
-    grid.appendChild(state);
     count.textContent = "Unavailable";
   });
 
 } catch (error) {
   console.error("Firebase initialization error:", error);
 
-  grid.replaceChildren();
-  const state = makeElement("div", "state");
-  state.appendChild(makeElement("div", "state-icon", "⚠️"));
-  state.appendChild(makeElement("h3", "", "Connection error"));
-  state.appendChild(makeElement(
-    "p", "", "Firebase could not be initialized. Check your configuration."
-  ));
-  grid.appendChild(state);
+  showState(
+    "⚠️",
+    "Connection error",
+    "Firebase could not be initialized. Check your configuration."
+  );
+
   count.textContent = "Unavailable";
 }
 
