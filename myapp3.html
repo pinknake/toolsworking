@@ -1,145 +1,728 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Apps - BharatVerse</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      padding: 30px;
-    }
-    .container {
-      max-width: 900px;
-      margin: auto;
-      background: #fff;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    h2 {
-      text-align: center;
-      color: #d32f2f;
-      margin-bottom: 30px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    th, td {
-      padding: 10px;
-      border: 1px solid #ccc;
-      text-align: left;
-    }
-    th {
-      background-color: #f5f5f5;
-    }
-    .status {
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-weight: bold;
-    }
-    .Pending {
-      background: orange;
-      color: white;
-    }
-    .Approved {
-      background: green;
-      color: white;
-    }
-    .Rejected {
-      background: red;
-      color: white;
-    }
-    small {
-      display: block;
-      color: #666;
-      font-size: 13px;
-      margin-top: 4px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="description" content="Manage and track your submitted apps on BharatVerse.">
+<title>My Apps — BharatVerse</title>
+
+<style>
+:root{
+  --bg:#f5f6fb;
+  --surface:#fff;
+  --surface2:#f0f2f8;
+  --text:#172033;
+  --muted:#778198;
+  --primary:#e04435;
+  --border:#e8eaf1;
+  --shadow:0 8px 30px rgba(30,40,70,.07);
+  --green:#159b68;
+  --orange:#e99a20;
+  --red:#dc4545;
+}
+body.dark{
+  --bg:#101522;
+  --surface:#1a2232;
+  --surface2:#242e41;
+  --text:#f1f4fb;
+  --muted:#a1acc0;
+  --border:#303b50;
+  --shadow:0 8px 30px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:0;
+  font-family:Inter,system-ui,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.25s;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.topbar{
+  height:68px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand{
+  font-size:19px;
+  font-weight:850;
+}
+.brand span{color:var(--primary)}
+.top-actions{display:flex;gap:9px}
+.icon-btn{
+  width:41px;
+  height:41px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface2);
+  color:var(--text);
+}
+
+.main{
+  max-width:1100px;
+  width:92%;
+  margin:30px auto;
+}
+.hero{
+  padding:28px;
+  border-radius:21px;
+  background:linear-gradient(120deg,#a92330,#e04435,#ff8060);
+  color:white;
+  box-shadow:var(--shadow);
+}
+.hero h1{
+  margin:0 0 9px;
+  font-size:clamp(25px,5vw,35px);
+}
+.hero p{
+  margin:0;
+  font-size:14px;
+  line-height:1.7;
+  opacity:.9;
+}
+
+.search-card{
+  background:var(--surface);
+  padding:23px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  margin-top:22px;
+  box-shadow:var(--shadow);
+}
+.search-card h3{margin:0 0 8px}
+.search-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.search-row{
+  display:flex;
+  gap:10px;
+  margin-top:17px;
+}
+.search-row input{
+  flex:1;
+  min-width:0;
+  height:48px;
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:11px;
+  padding:0 14px;
+  outline:none;
+}
+.search-row input:focus{border-color:var(--primary)}
+.search-btn{
+  border:0;
+  border-radius:11px;
+  padding:0 20px;
+  background:var(--primary);
+  color:white;
+  font-weight:750;
+}
+.clear-btn{
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:11px;
+  padding:0 14px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin:22px 0;
+}
+.stat{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.stat-icon{font-size:21px}
+.stat-number{
+  display:block;
+  font-size:27px;
+  font-weight:850;
+  margin:8px 0 3px;
+}
+.stat-label{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:650;
+}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:27px 0 15px;
+}
+.section-title h2{
+  margin:0;
+  font-size:21px;
+}
+.live{
+  font-size:11px;
+  color:var(--green);
+  font-weight:750;
+}
+
+.apps-list{
+  display:grid;
+  gap:14px;
+}
+.app-card{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  padding:19px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.app-icon{
+  width:66px;
+  height:66px;
+  border-radius:16px;
+  object-fit:cover;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.app-content{
+  flex:1;
+  min-width:0;
+}
+.app-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+.app-name{
+  font-size:17px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.app-package{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+  overflow-wrap:anywhere;
+}
+.status{
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.status.Pending{
+  background:#fff0d7;
+  color:#a96800;
+}
+.status.Approved{
+  background:#dff7eb;
+  color:#08794c;
+}
+.status.Rejected{
+  background:#ffe5e5;
+  color:#bd3030;
+}
+.app-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 17px;
+  margin-top:13px;
+  color:var(--muted);
+  font-size:12px;
+}
+.reason{
+  background:var(--surface2);
+  border-left:3px solid var(--red);
+  border-radius:8px;
+  padding:11px;
+  margin-top:13px;
+  font-size:12px;
+  line-height:1.6;
+}
+.app-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.action{
+  padding:9px 13px;
+  border-radius:9px;
+  border:0;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:12px;
+  font-weight:750;
+  text-decoration:none;
+}
+.action.download{
+  background:var(--primary);
+  color:white;
+}
+.action.disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+.state{
+  text-align:center;
+  padding:42px 16px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:var(--surface);
+  color:var(--muted);
+}
+.state-icon{font-size:38px}
+.state h3{color:var(--text);margin:10px 0}
+.state p{font-size:13px;line-height:1.6}
+.spinner{
+  width:29px;
+  height:29px;
+  border:3px solid var(--border);
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{
+  margin-top:45px;
+  padding:25px;
+  text-align:center;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+footer a{color:var(--primary);font-weight:750}
+
+@media(max-width:700px){
+  .topbar{height:60px;padding:0 4%}
+  .main{margin:20px auto}
+  .hero{padding:23px;border-radius:17px}
+  .search-card{padding:17px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+  .stat{padding:14px}
+  .stat-number{font-size:23px}
+  .app-card{padding:13px;gap:11px}
+  .app-icon{width:49px;height:49px;border-radius:12px}
+  .app-name{font-size:14px}
+  .app-heading{flex-wrap:wrap}
+  .status{font-size:10px}
+  .search-row{flex-wrap:wrap}
+  .search-row input{width:100%;flex-basis:100%}
+  .search-btn,.clear-btn{height:43px}
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <h2>📁 My Submitted Apps</h2>
-  <p>🔐 Enter your email to view your submitted apps:</p>
-  <input type="text" id="emailInput" placeholder="example@email.com" style="width:100%; padding:10px; margin-bottom:20px;">
-  <table>
-    <thead>
-      <tr>
-        <th>App Name</th>
-        <th>Package</th>
-        <th>Status</th>
-        <th>Submitted On</th>
-        <th>APK</th>
-      </tr>
-    </thead>
-    <tbody id="myAppsList">
-      <tr><td colspan="5" style="text-align:center;">Enter your email above...</td></tr>
-    </tbody>
-  </table>
+<header class="topbar">
+  <div class="brand">🇮🇳 Bharat<span>Verse</span></div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeToggle" aria-label="Change theme">🌙</button>
+  </div>
+</header>
+
+<main class="main">
+
+<section class="hero">
+  <h1>📁 My Submitted Apps</h1>
+  <p>Track your applications, check approval status and view feedback from BharatVerse.</p>
+</section>
+
+<section class="search-card">
+  <h3>🔐 Find Your Applications</h3>
+  <p>Enter the same email address you used while submitting your applications.</p>
+
+  <div class="search-row">
+    <input type="email" id="emailInput"
+      placeholder="example@email.com"
+      autocomplete="email">
+    <button class="search-btn" id="searchBtn">Find Apps</button>
+    <button class="clear-btn" id="clearBtn">Clear</button>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-icon">📦</div>
+    <span class="stat-number" id="totalCount">0</span>
+    <span class="stat-label">Total Apps</span>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">⏳</div>
+    <span class="stat-number" id="pendingCount">0</span>
+    <span class="stat-label">Pending</span>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">✅</div>
+    <span class="stat-number" id="approvedCount">0</span>
+    <span class="stat-label">Approved</span>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">❌</div>
+    <span class="stat-number" id="rejectedCount">0</span>
+    <span class="stat-label">Rejected</span>
+  </div>
+</section>
+
+<div class="section-title">
+  <h2>Your Applications</h2>
+  <span class="live">● LIVE UPDATES</span>
 </div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+<div class="apps-list" id="myAppsList">
+  <div class="state">
+    <div class="state-icon">📨</div>
+    <h3>Enter your email</h3>
+    <p>Your submitted applications will appear here.</p>
+  </div>
+</div>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
-    authDomain: "alarm-f3202.firebaseapp.com",
-    databaseURL: "https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "alarm-f3202",
-    storageBucket: "alarm-f3202.appspot.com",
-    messagingSenderId: "968337710801",
-    appId: "1:968337710801:web:3ada61fd08ae7944952ff0"
+</main>
+
+<footer>
+  <strong>BharatVerse App Store</strong><br>
+  Discover. Explore. Connect.<br>
+  <a href="index.html">Marketplace</a> ·
+  <a href="submit5.html">Submit App</a><br>
+  © <span id="year"></span> BharatVerse. All rights reserved.
+</footer>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+
+import {getDatabase,ref,onValue}
+from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyDN-rSOm9uC3L8b4y0X3rEcc_WdMuhVSdQ",
+  authDomain:"alarm-f3202.firebaseapp.com",
+  databaseURL:"https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"alarm-f3202",
+  storageBucket:"alarm-f3202.appspot.com",
+  messagingSenderId:"968337710801",
+  appId:"1:968337710801:web:3ada61fd08ae7944952ff0"
+};
+
+const firebaseApp=initializeApp(firebaseConfig);
+const db=getDatabase(firebaseApp);
+
+const emailInput=document.getElementById("emailInput");
+const list=document.getElementById("myAppsList");
+
+let appsData={};
+let approvedData={};
+let currentEmail="";
+let appsLoaded=false;
+let approvedLoaded=false;
+let appsError=null;
+let approvedError=null;
+
+// Theme
+const savedTheme=localStorage.getItem("bv-theme");
+if(savedTheme==="dark")document.body.classList.add("dark");
+
+function updateTheme(){
+  document.getElementById("themeToggle").textContent=
+    document.body.classList.contains("dark")?"☀️":"🌙";
+}
+updateTheme();
+
+document.getElementById("themeToggle").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "bv-theme",
+    document.body.classList.contains("dark")?"dark":"light"
+  );
+  updateTheme();
+});
+
+// Helpers
+function text(value,fallback=""){
+  return typeof value==="string"?value:fallback;
+}
+
+function safeImage(value){
+  if(typeof value!=="string")return "";
+  const input=value.trim();
+
+  if(/^data:image\/(?:jpeg|jpg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(input)){
+    return input;
+  }
+
+  try{
+    const url=new URL(input);
+    if(url.protocol==="https:"||url.protocol==="http:"){
+      return url.href;
+    }
+  }catch{}
+
+  return "";
+}
+
+function safeUrl(value){
+  if(typeof value!=="string"||!value.trim())return "";
+  try{
+    const url=new URL(value.trim());
+    if(url.protocol==="https:"||url.protocol==="http:"){
+      return url.href;
+    }
+  }catch{}
+  return "";
+}
+
+function element(tag,className,content){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(content!==undefined)node.textContent=content;
+  return node;
+}
+
+function showState(icon,title,message){
+  list.replaceChildren();
+  const state=element("div","state");
+  state.appendChild(element("div","state-icon",icon));
+  state.appendChild(element("h3","",title));
+  state.appendChild(element("p","",message));
+  list.appendChild(state);
+}
+
+function updateStats(apps){
+  const total=apps.length;
+  const pending=apps.filter(a=>a.status==="Pending").length;
+  const approved=apps.filter(a=>a.status==="Approved").length;
+  const rejected=apps.filter(a=>a.status==="Rejected").length;
+
+  document.getElementById("totalCount").textContent=total;
+  document.getElementById("pendingCount").textContent=pending;
+  document.getElementById("approvedCount").textContent=approved;
+  document.getElementById("rejectedCount").textContent=rejected;
+}
+
+// Render app
+function createAppCard(record){
+  const app=record.data;
+  const card=element("article","app-card");
+
+  const img=element("img","app-icon");
+  img.alt=text(app.appName,"App")+" icon";
+  img.loading="lazy";
+
+  const icon=safeImage(app.icon);
+  if(icon)img.src=icon;
+  else img.alt="📱 Icon unavailable";
+
+  img.onerror=()=>{
+    img.removeAttribute("src");
+    img.alt="📱 Icon unavailable";
   };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
+  const content=element("div","app-content");
+  const heading=element("div","app-heading");
 
-  document.getElementById("emailInput").addEventListener("input", function () {
-    const email = this.value.trim().toLowerCase();
-    const list = document.getElementById("myAppsList");
+  const identity=element("div","");
+  identity.appendChild(element("div","app-name",text(app.appName,"Unnamed App")));
+  identity.appendChild(element("div","app-package",text(app.package,"Package not provided")));
 
-    if (!email) {
-      list.innerHTML = "<tr><td colspan='5' style='text-align:center;'>Enter your email above...</td></tr>";
-      return;
-    }
+  const status=text(app.status,"Pending");
+  const statusBadge=element("span","status "+status,status);
 
-    onValue(ref(db, "apps"), snapshot => {
-      list.innerHTML = "";
-      const data = snapshot.val();
-      if (!data) {
-        list.innerHTML = "<tr><td colspan='5' style='text-align:center;'>No data found.</td></tr>";
-        return;
-      }
+  heading.append(identity,statusBadge);
+  content.appendChild(heading);
 
-      let found = false;
-      Object.values(data).forEach(app => {
-        if (app.email && app.email.toLowerCase() === email) {
-          found = true;
-          const row = document.createElement("tr");
-          row.innerHTML = `
-            <td>${app.appName}</td>
-            <td>${app.package || '-'}</td>
-            <td>
-              <span class="status ${app.status}">${app.status}</span>
-              ${app.status === "Rejected" && app.reason ? `<small>❌ ${app.reason}</small>` : ''}
-            </td>
-            <td>${app.date || '-'}</td>
-            <td>${app.apk ? `<a href="${app.apk}" download>Download</a>` : '-'}</td>
-          `;
-          list.appendChild(row);
-        }
-      });
+  const meta=element("div","app-meta");
+  meta.appendChild(element("span","", "📅 "+text(app.date,"Date unavailable")));
 
-      if (!found) {
-        list.innerHTML = "<tr><td colspan='5' style='text-align:center;'>No apps found for this email.</td></tr>";
-      }
-    });
+  if(app.version)meta.appendChild(element("span","","Version "+text(app.version)));
+  if(app.developer)meta.appendChild(element("span","","👤 "+text(app.developer)));
+  if(app.category)meta.appendChild(element("span","","📂 "+text(app.category)));
+
+  content.appendChild(meta);
+
+  if(status==="Rejected"&&app.reason){
+    const reason=element("div","reason");
+    reason.textContent="❌ Rejection reason: "+text(app.reason);
+    content.appendChild(reason);
+  }
+
+  if(status==="Approved"){
+    const note=element("div","reason");
+    note.style.borderLeftColor="var(--green)";
+    note.textContent="✅ Your application has been approved and is listed in BharatVerse.";
+    content.appendChild(note);
+  }
+
+  const actions=element("div","app-actions");
+
+  const details=element("a","action","View Details");
+  details.href="app-details.html?id="+encodeURIComponent(record.id);
+  actions.appendChild(details);
+
+  const apk=safeUrl(app.apk);
+  if(apk){
+    const download=element("a","action download","↓ Download APK");
+    download.href=apk;
+    download.target="_blank";
+    download.rel="noopener noreferrer";
+    actions.appendChild(download);
+  }else{
+    const noApk=element("span","action disabled",
+      app.apkFileName?"APK file not hosted":"No APK link");
+    noApk.title=app.apkFileName
+      ?"Only the selected filename was saved, not the APK file."
+      :"No download URL was submitted.";
+    actions.appendChild(noApk);
+  }
+
+  content.appendChild(actions);
+  card.append(img,content);
+  return card;
+}
+
+// Merge records from both Firebase paths.
+// Approved records are moved out of apps by the admin,
+// so reading both paths keeps them visible in My Apps.
+function getMatchingApps(){
+  const records=new Map();
+
+  Object.entries(appsData).forEach(([id,app])=>{
+    if(!app||typeof app!=="object")return;
+    if(text(app.email).trim().toLowerCase()!==currentEmail)return;
+    records.set(id,{id,data:app});
   });
-</script>
 
+  Object.entries(approvedData).forEach(([id,app])=>{
+    if(!app||typeof app!=="object")return;
+    if(text(app.email).trim().toLowerCase()!==currentEmail)return;
+    records.set(id,{id,data:app});
+  });
+
+  return [...records.values()].sort((a,b)=>{
+    const rank={Pending:0,Rejected:1,Approved:2};
+    return (rank[a.data.status]??3)-(rank[b.data.status]??3);
+  });
+}
+
+function render(){
+  if(!currentEmail){
+    showState("📨","Enter your email","Your submitted applications will appear here.");
+    updateStats([]);
+    return;
+  }
+
+  if(appsError||approvedError){
+    showState("⚠️","Unable to load applications",
+      "Firebase read permission or connection error. Please check your internet and database rules.");
+    updateStats([]);
+    return;
+  }
+
+  if(!appsLoaded||!approvedLoaded){
+    showState("⏳","Loading your applications","Connecting to the BharatVerse database...");
+    return;
+  }
+
+  const records=getMatchingApps();
+  updateStats(records.map(r=>r.data));
+
+  if(!records.length){
+    showState("🔎","No applications found",
+      "No submitted apps were found for this email address. Check that you entered the same email used during submission.");
+    return;
+  }
+
+  list.replaceChildren();
+  records.forEach(record=>list.appendChild(createAppCard(record)));
+}
+
+// Email search
+function searchApps(){
+  currentEmail=emailInput.value.trim().toLowerCase();
+
+  if(!currentEmail){
+    currentEmail="";
+    render();
+    return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(currentEmail)){
+    showState("⚠️","Invalid email","Please enter a valid email address.");
+    updateStats([]);
+    return;
+  }
+
+  render();
+}
+
+document.getElementById("searchBtn").addEventListener("click",searchApps);
+
+emailInput.addEventListener("keydown",event=>{
+  if(event.key==="Enter")searchApps();
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+  emailInput.value="";
+  currentEmail="";
+  render();
+});
+
+// One persistent listener for each path.
+// Do not create new Firebase listeners on every input keystroke.
+onValue(ref(db,"apps"),snapshot=>{
+  appsData=snapshot.val()||{};
+  appsLoaded=true;
+  appsError=null;
+  render();
+},error=>{
+  console.error("Apps read error:",error);
+  appsError=error;
+  appsLoaded=true;
+  render();
+});
+
+onValue(ref(db,"approvedApps"),snapshot=>{
+  approvedData=snapshot.val()||{};
+  approvedLoaded=true;
+  approvedError=null;
+  render();
+},error=>{
+  console.error("Approved apps read error:",error);
+  approvedError=error;
+  approvedLoaded=true;
+  render();
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
