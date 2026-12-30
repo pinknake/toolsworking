@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172a">
+<title>BharatVerse Calculator Pro</title>
+<style>
+:root{
+ --bg:#eef1f8;--panel:#fff;--surface:#f4f6fb;
+ --text:#17213a;--muted:#8490a7;--border:#e5e9f2;
+ --accent:#6658ed;--accent2:#8d62f4;
+ --operator:#e9e8ff;--operatorText:#6658ed;
+ --danger:#ffe9ec;--shadow:0 18px 55px rgba(35,42,80,.10);
+}
+body.dark{
+ --bg:#0b1020;--panel:#141c31;--surface:#1c2740;
+ --text:#f2f5ff;--muted:#98a5c0;--border:#283550;
+ --accent:#8b7bff;--accent2:#a18bff;
+ --operator:#293252;--operatorText:#b4aaff;
+ --danger:#402631;--shadow:0 18px 55px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+ min-height:100vh;transition:.25s;
+}
+button{font:inherit;cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:22px 18px 40px}
+.header{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:22px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;color:white;font-size:22px;
+ background:linear-gradient(135deg,#6256ed,#a05cf4);
+ box-shadow:0 7px 20px #7564ed55;
+}
+.brand h1{font-size:18px;margin:0;font-weight:850}
+.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.header-actions{display:flex;gap:8px}
+.icon-btn{
+ width:40px;height:40px;border:1px solid var(--border);
+ background:var(--panel);color:var(--text);
+ border-radius:12px;font-size:17px;
+}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}
+.calculator,.side-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:23px;box-shadow:var(--shadow);
+}
+.calculator{padding:20px}
+.display{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:17px;padding:17px 18px;
+ min-height:145px;display:flex;flex-direction:column;
+ justify-content:flex-end;margin-bottom:15px;overflow:hidden;
+}
+.display-top{display:flex;justify-content:space-between;align-items:center}
+.mode-label{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:1px}
+.expression{
+ width:100%;text-align:right;margin-top:20px;
+ color:var(--muted);font-size:18px;min-height:26px;
+ overflow-x:auto;white-space:nowrap;
+}
+.result{
+ width:100%;text-align:right;font-size:clamp(32px,7vw,46px);
+ font-weight:800;letter-spacing:-1.5px;
+ overflow-x:auto;white-space:nowrap;margin-top:5px;
+}
+.result.error{color:#e44e64;font-size:24px}
+.toolbar{
+ display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px;
+}
+.tool{
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--muted);border-radius:9px;padding:8px 12px;
+ font-size:12px;font-weight:750;
+}
+.tool.active{background:var(--operator);color:var(--operatorText);border-color:transparent}
+.keys{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:9px;
+}
+.key{
+ min-height:57px;border:0;border-radius:14px;
+ background:var(--surface);color:var(--text);
+ font-size:19px;font-weight:650;
+ transition:transform .12s,filter .12s;
+}
+.key:active{transform:scale(.94);filter:brightness(.94)}
+.key.op{background:var(--operator);color:var(--operatorText)}
+.key.fn{font-size:14px;color:var(--operatorText);background:var(--operator)}
+.key.danger{background:var(--danger);color:#e04e63}
+.key.equal{
+ background:linear-gradient(135deg,var(--accent),var(--accent2));
+ color:#fff;font-size:23px;
+}
+.key.zero{grid-column:span 2}
+.scientific{display:none}
+.scientific.show{display:grid}
+.standard{display:grid}
+.key:disabled{opacity:.4;cursor:not-allowed}
+.bottom-note{text-align:center;color:var(--muted);font-size:11px;margin:15px 0 0}
+.side-card{padding:17px;height:fit-content}
+.side-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.side-head h3{margin:0;font-size:15px}
+.clear-btn{border:0;background:none;color:var(--accent);font-size:12px;font-weight:750}
+.history-list{margin-top:13px;display:grid;gap:8px;max-height:470px;overflow:auto}
+.history-item{
+ text-align:right;border:1px solid var(--border);
+ background:var(--surface);border-radius:12px;
+ padding:11px;cursor:pointer;
+}
+.history-item .h-expression{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.history-item .h-result{font-size:17px;font-weight:750;margin-top:4px}
+.empty{text-align:center;color:var(--muted);padding:32px 10px;font-size:13px}
+.memory-row{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:7px;margin-top:13px;
+}
+.memory-row button{
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--text);border-radius:9px;padding:9px 2px;font-size:11px;font-weight:750;
+}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+ background:#202a40;color:white;padding:11px 17px;
+ border-radius:12px;font-size:13px;display:none;z-index:5;
+ box-shadow:var(--shadow);max-width:90%;text-align:center;
+}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ .side-card{order:2}
+ .app{padding:16px 12px 30px}
+ .calculator{padding:13px;border-radius:19px}
+ .key{min-height:53px;border-radius:12px;font-size:17px}
+ .key.fn{font-size:12px}
+ .display{min-height:135px;padding:14px}
+ .history-list{max-height:230px}
+}
+@media(max-width:360px){
+ .keys{gap:6px}
+ .key{min-height:48px;font-size:15px}
+ .key.fn{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <div class="brand">
+  <div class="logo">∑</div>
+  <div><h1>Calculator Pro</h1><small>by BharatVerse</small></div>
+ </div>
+ <div class="header-actions">
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+  <button class="icon-btn" id="copyBtn" aria-label="Copy result">▢</button>
+ </div>
+</header>
+
+<div class="layout">
+<main class="calculator">
+ <div class="display">
+  <div class="display-top">
+   <span class="mode-label" id="modeLabel">STANDARD CALCULATOR</span>
+   <span class="mode-label" id="angleLabel">DEG</span>
+  </div>
+  <div class="expression" id="expression">Ready to calculate</div>
+  <div class="result" id="result">0</div>
+ </div>
+
+ <div class="toolbar">
+  <button class="tool active" id="scientificBtn">ƒx Scientific</button>
+  <button class="tool" id="angleBtn">DEG</button>
+  <button class="tool" id="historyToggle">History</button>
+ </div>
+
+ <div class="keys scientific" id="scientificKeys">
+  <button class="key fn" data-value="sin(">sin</button>
+  <button class="key fn" data-value="cos(">cos</button>
+  <button class="key fn" data-value="tan(">tan</button>
+  <button class="key fn" data-value="log(">log</button>
+  <button class="key fn" data-value="ln(">ln</button>
+  <button class="key fn" data-value="asin(">sin⁻¹</button>
+  <button class="key fn" data-value="acos(">cos⁻¹</button>
+  <button class="key fn" data-value="atan(">tan⁻¹</button>
+  <button class="key fn" data-value="sqrt(">√</button>
+  <button class="key fn" data-value="^">xʸ</button>
+  <button class="key fn" data-value="π">π</button>
+  <button class="key fn" data-value="e">e</button>
+  <button class="key fn" data-value="!">x!</button>
+  <button class="key fn" data-value="abs(">abs</button>
+  <button class="key fn" data-value="exp(">exp</button>
+ </div>
+
+ <div class="keys standard" id="standardKeys" style="margin-top:9px">
+  <button class="key danger" data-action="clear">AC</button>
+  <button class="key op" data-action="backspace">⌫</button>
+  <button class="key op" data-value="(">(</button>
+  <button class="key op" data-value=")">)</button>
+  <button class="key op" data-value="%">%</button>
+
+  <button class="key" data-value="7">7</button>
+  <button class="key" data-value="8">8</button>
+  <button class="key" data-value="9">9</button>
+  <button class="key op" data-value="÷">÷</button>
+  <button class="key fn" data-action="sign">+/−</button>
+
+  <button class="key" data-value="4">4</button>
+  <button class="key" data-value="5">5</button>
+  <button class="key" data-value="6">6</button>
+  <button class="key op" data-value="×">×</button>
+  <button class="key fn" data-value="sqrt(">√</button>
+
+  <button class="key" data-value="1">1</button>
+  <button class="key" data-value="2">2</button>
+  <button class="key" data-value="3">3</button>
+  <button class="key op" data-value="−">−</button>
+  <button class="key fn" data-value="^">xʸ</button>
+
+  <button class="key zero" data-value="0">0</button>
+  <button class="key" data-value=".">.</button>
+  <button class="key op" data-value="+">+</button>
+  <button class="key equal" data-action="equals">=</button>
+ </div>
+
+ <div class="memory-row">
+  <button data-action="mc">MC</button>
+  <button data-action="mr">MR</button>
+  <button data-action="mplus">M+</button>
+  <button data-action="mminus">M−</button>
+ </div>
+ <p class="bottom-note">Keyboard supported · Your calculations stay on this device</p>
+</main>
+
+<aside class="side-card" id="historyPanel">
+ <div class="side-head">
+  <h3>Calculation History</h3>
+  <button class="clear-btn" id="clearHistory">Clear all</button>
+ </div>
+ <div class="history-list" id="historyList">
+  <div class="empty">Your calculations will appear here.</div>
+ </div>
+</aside>
+</div>
+<div class="footer">BharatVerse Calculator Pro · Made for everyday calculations</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let expression="";
+let lastResult=0;
+let memory=0;
+let degrees=true;
+let scientific=false;
+let justCalculated=false;
+let history=[];
+
+try{history=JSON.parse(localStorage.getItem("bv-calc-history")||"[]");}catch{history=[];}
+memory=Number(localStorage.getItem("bv-calc-memory")||0);
+
+function notify(message){
+ const t=$("toast");t.textContent=message;t.style.display="block";
+ clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display="none",1900);
+}
+function format(n){
+ if(!Number.isFinite(n))return "Error";
+ if(Object.is(n,-0))n=0;
+ return Number(n.toPrecision(12)).toLocaleString("en-US",{maximumFractionDigits:10});
+}
+function updateDisplay(){
+ $("expression").textContent=expression||"Ready to calculate";
+ $("result").textContent=expression?"":format(lastResult);
+ $("result").classList.remove("error");
+}
+function append(value){
+ if(justCalculated && /[0-9.πe]/.test(value) && value.length===1)expression="";
+ justCalculated=false;
+ if(expression.length>180)return;
+ expression+=value;
+ $("expression").textContent=expression;
+ $("result").textContent="";
+}
+function clearAll(){
+ expression="";justCalculated=false;lastResult=0;updateDisplay();
+}
+function backspace(){
+ expression=expression.slice(0,-1);justCalculated=false;updateDisplay();
+}
+
+// Safe expression parser; no eval() or Function().
+function calculate(source){
+ const s=source.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\s/g,"");
+ let i=0;
+ function peek(){return s[i]||"";}
+ function eat(c){if(peek()===c){i++;return true;}return false;}
+ function number(){
+  const start=i;
+  while(/[0-9.]/.test(peek())&&peek())i++;
+  const v=Number(s.slice(start,i));
+  if(!Number.isFinite(v)||s.slice(start,i)===".")throw Error("Invalid number");
+  return v;
+ }
+ function factorial(n){
+  if(n<0||n>170||!Number.isInteger(n))throw Error("Factorial requires an integer from 0 to 170");
+  let r=1;for(let j=2;j<=n;j++)r*=j;return r;
+ }
+ function primary(){
+  if(eat("(")){
+   const v=add();
+   if(!eat(")"))throw Error("Missing closing bracket");
+   return v;
+  }
+  if(/[0-9.]/.test(peek())&&peek())return number();
+  if(eat("π"))return Math.PI;
+  if(eat("e"))return Math.E;
+  const start=i;
+  while(/[a-z]/i.test(peek())&&peek())i++;
+  if(i>start){
+   const name=s.slice(start,i);
+   if(!eat("("))throw Error("Function needs parentheses");
+   const v=add();
+   if(!eat(")"))throw Error("Missing closing bracket");
+   let out;
+   const angle=x=>degrees?x*Math.PI/180:x;
+   switch(name){
+    case "sin":out=Math.sin(angle(v));break;
+    case "cos":out=Math.cos(angle(v));break;
+    case "tan":out=Math.tan(angle(v));break;
+    case "asin":out=Math.asin(v);out=degrees?out*180/Math.PI:out;break;
+    case "acos":out=Math.acos(v);out=degrees?out*180/Math.PI:out;break;
+    case "atan":out=Math.atan(v);out=degrees?out*180/Math.PI:out;break;
+    case "sqrt":out=Math.sqrt(v);break;
+    case "log":out=Math.log10(v);break;
+    case "ln":out=Math.log(v);break;
+    case "abs":out=Math.abs(v);break;
+    case "exp":out=Math.exp(v);break;
+    case "floor":out=Math.floor(v);break;
+    case "ceil":out=Math.ceil(v);break;
+    case "round":out=Math.round(v);break;
+    default:throw Error("Unknown function: "+name);
+   }
+   if(!Number.isFinite(out))throw Error("Math domain error");
+   return out;
+  }
+  throw Error("Invalid expression");
+ }
+ function postfix(){
+  let v=primary();
+  while(true){
+   if(eat("%"))v/=100;
+   else if(eat("!"))v=factorial(v);
+   else break;
+  }
+  return v;
+ }
+ function power(){
+  let v;
+  if(eat("+"))v=power();
+  else if(eat("-"))v=-power();
+  else v=postfix();
+  if(eat("^"))v=Math.pow(v,power());
+  return v;
+ }
+ function multiply(){
+  let v=power();
+  while(true){
+   if(eat("*"))v*=power();
+   else if(eat("/")){const d=power();if(d===0)throw Error("Cannot divide by zero");v/=d;}
+   else break;
+  }
+  return v;
+ }
+ function add(){
+  let v=multiply();
+  while(true){
+   if(eat("+"))v+=multiply();
+   else if(eat("-"))v-=multiply();
+   else break;
+  }
+  return v;
+ }
+ const result=add();
+ if(i!==s.length)throw Error("Check your expression");
+ if(!Number.isFinite(result))throw Error("Result is too large");
+ return result;
+}
+
+function equals(){
+ if(!expression)return;
+ try{
+  const result=calculate(expression);
+  lastResult=result;
+  $("expression").textContent=expression+" =";
+  $("result").textContent=format(result);
+  $("result").classList.remove("error");
+  history.unshift({expression,result,date:Date.now()});
+  history=history.slice(0,60);
+  localStorage.setItem("bv-calc-history",JSON.stringify(history));
+  renderHistory();
+  expression=String(result);
+  justCalculated=true;
+ }catch(error){
+  $("result").textContent=error.message;
+  $("result").classList.add("error");
+  notify(error.message);
+ }
+}
+function renderHistory(){
+ const box=$("historyList");box.replaceChildren();
+ if(!history.length){
+  const empty=document.createElement("div");
+  empty.className="empty";empty.textContent="Your calculations will appear here.";
+  box.appendChild(empty);return;
+ }
+ history.forEach(item=>{
+  const row=document.createElement("button");
+  row.type="button";row.className="history-item";
+  const exp=document.createElement("div");exp.className="h-expression";exp.textContent=item.expression;
+  const res=document.createElement("div");res.className="h-result";res.textContent="= "+format(item.result);
+  row.append(exp,res);
+  row.addEventListener("click",()=>{
+   expression=String(item.result);lastResult=item.result;justCalculated=true;updateDisplay();
+  });
+  box.appendChild(row);
+ });
+}
+function memoryAction(action){
+ if(action==="mc"){memory=0;notify("Memory cleared");}
+ if(action==="mr"){append(String(memory));notify("Memory recalled");}
+ if(action==="mplus"){memory+=getCurrent();notify("Added to memory");}
+ if(action==="mminus"){memory-=getCurrent();notify("Subtracted from memory");}
+ localStorage.setItem("bv-calc-memory",String(memory));
+}
+function getCurrent(){
+ try{return expression?calculate(expression):lastResult;}catch{return lastResult;}
+}
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ $("themeBtn").textContent=dark?"☀":"☾";
+ localStorage.setItem("bv-calc-theme",dark?"dark":"light");
+}
+function toggleScientific(){
+ scientific=!scientific;
+ $("scientificKeys").classList.toggle("show",scientific);
+ $("scientificBtn").classList.toggle("active",scientific);
+ $("modeLabel").textContent=scientific?"SCIENTIFIC CALCULATOR":"STANDARD CALCULATOR";
+}
+function toggleAngle(){
+ degrees=!degrees;
+ $("angleBtn").textContent=degrees?"DEG":"RAD";
+ $("angleLabel").textContent=degrees?"DEG":"RAD";
+}
+document.querySelectorAll("[data-value]").forEach(btn=>{
+ btn.addEventListener("click",()=>append(btn.dataset.value));
+});
+document.querySelectorAll("[data-action]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const a=btn.dataset.action;
+  if(a==="clear")clearAll();
+  if(a==="backspace")backspace();
+  if(a==="equals")equals();
+  if(a==="sign")append("−");
+  if(["mc","mr","mplus","mminus"].includes(a))memoryAction(a);
+ });
+});
+$("themeBtn").addEventListener("click",toggleTheme);
+$("scientificBtn").addEventListener("click",toggleScientific);
+$("angleBtn").addEventListener("click",toggleAngle);
+$("clearHistory").addEventListener("click",()=>{
+ if(!confirm("Clear all calculation history?"))return;
+ history=[];localStorage.removeItem("bv-calc-history");renderHistory();
+});
+$("copyBtn").addEventListener("click",async()=>{
+ const text=$("result").textContent;
+ try{await navigator.clipboard.writeText(text);notify("Result copied");}
+ catch{notify("Clipboard not available in this browser");}
+});
+$("historyToggle").addEventListener("click",()=>{
+ $("historyPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/^[0-9.]$/.test(e.key)){append(e.key);return;}
+ const map={"+":"+", "-":"−", "*":"×", "/":"÷", "%":"%", "(": "(", ")":")", "^":"^"};
+ if(map[e.key]){e.preventDefault();append(map[e.key]);return;}
+ if(e.key==="Enter"||e.key==="="){e.preventDefault();equals();}
+ if(e.key==="Backspace"){backspace();}
+ if(e.key==="Escape"){clearAll();}
+});
+if(localStorage.getItem("bv-calc-theme")==="dark"){
+ document.body.classList.add("dark");$("themeBtn").textContent="☀";
+}
+renderHistory();
+updateDisplay();
+</script>
+</body>
+</html>
